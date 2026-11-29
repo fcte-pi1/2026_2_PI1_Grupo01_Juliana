@@ -1,4 +1,4 @@
-# Movimentação em pista: o que foi feito, o que se obteve e o que falta (26 e 27/11/2026)
+# Movimentação em pista: o que foi feito, o que se obteve e o que falta (26 a 28/11/2026)
 
 Resumo do trabalho de regulagem do Ratatouille em pista, na branch `fix/movimentacao-lenta-bt`, para quem for
 continuar com o robô. Tudo aqui saiu de corridas reais por Bluetooth, com o registro da ponte em
@@ -22,7 +22,11 @@ Dentro de `src/firmware` (no Windows com acento no nome do usuário, use `tools\
   casa). Para o labirinto oficial (parede de 1,2 cm), troque por 12 antes de gravar. Compila, mas **ainda não rodou
   em pista com 12**.
 - A ponte e a bancada usam a mesma porta Bluetooth: pare a ponte antes de usar a bancada.
-- Toque curto no BOOT apaga o mapa. Faça isso sempre que o labirinto mudar.
+- Na bancada, cada tecla vai seguida de Enter (`a` e Enter). A tecla sozinha fica esperando o fim da linha, e o
+  Enter sozinho para o robô.
+- Toque curto no BOOT apaga o mapa. Faça isso sempre que o labirinto mudar e antes de cada "Nova execução": sem ele
+  o robô continua de onde parou (retomada).
+- Largue sempre do A1 virado para o A2. Em outra direção o mapa sai espelhado.
 
 ### Calibração do giro (refazer no piso da prova)
 
@@ -71,8 +75,8 @@ dessas mudanças.
 1. **Curva em arco para a direita termina rente à parede direita.** Nos registros de 27/11 os arcos para a
    direita terminam com ~20 mm da parede direita e 60 a 80 mm da esquerda; os da esquerda terminam centrados.
    A roda esquerda (a de fora nessa curva) costuma ficar alguns pulsos abaixo do pedido. Mexer no ponto de início
-   do arco (157 → 132 mm) não resolveu. Hipótese ainda não testada: a roda esquerda é mais fraca, o que também
-   explicaria o robô puxar de leve para a direita na reta.
+   do arco (157 → 132 mm) não resolveu. Hipótese: a roda esquerda é mais fraca, o que também explicaria o robô
+   puxar de leve para a direita na reta. O teste de bancada de 28/11 não confirmou nem descartou (ver seção 7).
 2. **Aderência no piso.** Limpar rodas e piso antes de correr. Não há tratamento no firmware para roda patinando
    em reta: ele só percebe quando o tempo do movimento (3 s) estoura.
 3. **Detectar o enrosco mais cedo.** Hoje ele força até 3 s antes de desistir do movimento. Ver ideias abaixo.
@@ -142,3 +146,48 @@ Outros pontos vistos, sem mudança:
 - A tela encerra a tentativa por perda de sinal depois de 10 s sem dados, mesmo que o robô continue andando (queda
   real do Bluetooth na execução 62).
 - A casa A1 normalmente não manda passo, então as paredes dela não são desenhadas.
+
+## 7. Zigue-zague nas retas (28/11)
+
+Sintoma: nas retas o robô andava torto em zigue-zague, quase encostando nas paredes. Registros da
+ponte: `src/backend/logs/ponte/ponte-20261128-204444.log` e `ponte-20261128-220602.log` (5 corridas com
+`MOV_RUMO_FUSAO=0.09`, todas chegaram ao objetivo) e `ponte-20261128-222225.log` (4 corridas com 0,03).
+
+### O que os registros mostram
+
+Com `MOV_RUMO_FUSAO=0.09`, a deriva aprendida (`deriva=` nas linhas `# mov`) trocava de sinal dentro da mesma
+corrida, de −14,2 a +7,9 °/m, e a diferença de pulsos entre as rodas nas retas seguidas alternava de lado (por
+exemplo +53, −49, +78, −47, chegando a ±101). Uma roda diferente da outra daria deriva de sinal constante. O
+quadro é o do controle oscilando:
+
+1. Numa reta, o rumo estimado é corrigido muito pelas leituras laterais (com 0,09, 1 a 2 mm de ruído do ToF viram
+   1° a 2° de rumo).
+2. A correção da casa vira deriva aprendida, como se fosse a roda puxando.
+3. A casa seguinte desconta essa deriva e sai torta para o outro lado.
+
+As maiores oscilações começam logo depois de um giro no lugar. O 0,09 entrou na regulagem de 27/11 (`326e176`)
+sem justificativa registrada.
+
+| | `MOV_RUMO_FUSAO=0.09` | `MOV_RUMO_FUSAO=0.03` |
+|---|---|---|
+| Deriva aprendida | −14,2 a +7,9 °/m, troca de sinal | −7 a +1,4 °/m, fica negativa depois do começo |
+| Diferença entre as rodas nas retas | até ±101 pulsos, alternando | até ±37 pulsos |
+| Resultado | 5 de 5 chegaram | 4 de 4 falharam com "preso" |
+
+As 4 corridas com 0,03 não servem para comparar o resultado: rodaram com a bateria mais baixa da noite (7,37 V,
+contra 7,64 V nas primeiras com 0,09), e 3 delas foram retomadas, sem o toque no BOOT. O ajuste ficou em 0,03
+(`7c4bf2f`) porque o zigue-zague diminuiu visivelmente; **falta repetir as corridas com bateria cheia e BOOT
+antes de cada uma**, com 0,03 e com 0,09, para comparar.
+
+Com 0,03 a deriva ficou estável em −3 a −7 °/m: há um puxão pequeno e constante para um lado, que a oscilação com
+0,09 escondia.
+
+### Teste da roda na bancada (inconclusivo)
+
+- Tecla `a` (uma casa) no chão: não isola a roda. O avanço usa os sensores laterais, e qualquer objeto a menos de
+  ~8 cm do lado faz o robô se centralizar.
+- Tecla `v` (as duas rodas a 120 mm/s por 3 s, só com o controle de velocidade, sem sensores): em duas rodadas o
+  robô virou ~10° para a esquerda numa e foi reto na outra. As velocidades que a tecla imprime não servem como
+  medida: cada amostra é a contagem de 0 a 3 pulsos em 5 ms (degraus de 36 mm/s), e nas duas rodadas as rodas
+  ficaram bem abaixo dos 120 mm/s ("REPROVADO").
+- Ficou por fazer: girar as rodas com a mão e comparar atrito e folga; repetir o `v` num piso plano.
