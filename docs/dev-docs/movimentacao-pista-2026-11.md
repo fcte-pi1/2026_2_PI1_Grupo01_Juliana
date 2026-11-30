@@ -147,7 +147,7 @@ Outros pontos vistos, sem mudança:
   real do Bluetooth na execução 62).
 - A casa A1 normalmente não manda passo, então as paredes dela não são desenhadas.
 
-## 7. Zigue-zague nas retas (28/11)
+## 7. Zigue-zague nas retas (28 e 29/11)
 
 Sintoma: nas retas o robô andava torto em zigue-zague, quase encostando nas paredes. Registros da
 ponte: `src/backend/logs/ponte/ponte-20261128-204444.log` e `ponte-20261128-220602.log` (5 corridas com
@@ -181,6 +181,35 @@ antes de cada uma**, com 0,03 e com 0,09, para comparar.
 
 Com 0,03 a deriva ficou estável em −3 a −7 °/m: há um puxão pequeno e constante para um lado, que a oscilação com
 0,09 escondia.
+
+### Comparação nas mesmas condições (29/11): ajuste final em 0,015
+
+Registro: `src/backend/logs/ponte/ponte-20261129-210827.log`. Quatro corridas por valor, no mesmo labirinto e na
+mesma bateria (7,99 a 7,83 V), com toque no BOOT antes de cada uma e dois palitos de 2 cm na frente do robô como
+para-choque (ver abaixo). Corridas com 0,03 a partir de 21:22, com 0,09 a partir de 21:31 e com 0,015 a partir de
+21:37.
+
+| Nas 4 corridas | 0,09 | 0,03 | 0,015 |
+|---|---|---|---|
+| Chegaram ao objetivo | 4 de 4 | 4 de 4 | 4 de 4 |
+| Diferença média entre as rodas nas retas (pulsos) | 34,1 | 23,8 | 14,1 |
+| Retas com 40 pulsos ou mais de diferença | 11 de 28 | 3 de 24 | 0 de 28 |
+| Trocas de lado entre retas seguidas (20 pulsos ou mais) | 6 | 1 | 1 |
+| Deriva aprendida (°/m) | −14,0 a +9,7 | −9,5 a +4,0 | −7,7 a +0,6 |
+| Distância média do centro no fim da reta | 4,0 mm | 2,1 mm | 3,0 mm |
+| Movimentos encerrados por tempo | 0 | 0 | 1 (giro, ver abaixo) |
+
+O ajuste ficou em **0,015**: é o valor sem zigue-zague, sem perder chegada nem tempo. O preço esperado de confiar
+menos nos sensores para o rumo apareceu, mas pequeno: o robô termina as retas um pouco menos centrado. Não vale
+descer mais sem testar outro desenho de labirinto, porque um robô que sai torto de uma curva demora mais para
+perceber.
+
+O movimento encerrado por tempo foi um giro de 90° no lugar logo depois da ré de saída de beco: chegou a 388 de
+394 pulsos e travou no fim. O rumo estimado não entra no giro; o mais provável é um palito raspando na parede.
+
+**Palitos na frente.** Ao parar diante de uma parede, o frontal leu 34 a 58 mm, o que deixa 1,4 a 3,8 cm entre a
+ponta do palito e a parede. Eles não entraram no campo dos sensores, mas o firmware não sabe deles: aumentam o raio
+da frente no giro no lugar.
 
 ### Teste da roda na bancada (inconclusivo)
 
