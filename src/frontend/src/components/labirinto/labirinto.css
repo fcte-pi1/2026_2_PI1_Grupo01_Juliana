@@ -5,15 +5,18 @@
   gap: var(--esp-3);
 }
 
+/* O mapa ocupa a largura do cartão e cresce com a altura da tela, sem passar dela */
 .labirinto__svg {
   display: block;
   width: 100%;
-  max-height: 680px;
+  height: auto;
+  max-height: clamp(300px, 78vh, 860px);
   margin: 0 auto;
+  filter: drop-shadow(0 8px 24px rgb(13 22 40 / 0.18));
 }
 
 .labirinto--compacto .labirinto__svg {
-  max-height: 420px;
+  max-height: clamp(240px, 60vh, 560px);
 }
 
 .labirinto__fundo {
@@ -101,6 +104,34 @@
   stroke: var(--cor-labirinto-parede);
   stroke-width: 5;
   stroke-linecap: round;
+  stroke-dasharray: 1;
+  /* Parede recém-identificada pelo sensor: é desenhada, acende em ciano e assenta na cor normal */
+  animation: labirinto-parede 0.9s ease-out both;
+}
+
+@keyframes labirinto-parede {
+  0% {
+    stroke-dashoffset: 1;
+    stroke: #67e8f9;
+    stroke-width: 9;
+    filter: drop-shadow(0 0 6px #22d3ee);
+  }
+  45% {
+    stroke-dashoffset: 0;
+    stroke: #a5f3fc;
+    stroke-width: 7;
+    filter: drop-shadow(0 0 4px #22d3ee);
+  }
+  /* sem stroke/stroke-width aqui: termina na cor e espessura da regra de cada modo */
+  100% {
+    stroke-dashoffset: 0;
+    filter: none;
+  }
+}
+
+/* Paredes no mapa ao vivo (compacto): um pouco mais grossas para continuarem visíveis */
+.labirinto--compacto .labirinto__parede line {
+  stroke-width: 6;
 }
 
 /* Trajeto: uma linha por trecho, tentativa 1 em azul e retomadas em roxo */
@@ -161,24 +192,29 @@
   .labirinto__robo {
     transition: none;
   }
+
+  .labirinto__parede line {
+    animation: none;
+    stroke-dasharray: none;
+  }
 }
 
 .labirinto__legenda {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--esp-3);
-  font-size: var(--texto-xs);
+  gap: var(--esp-2) var(--esp-4);
+  font-size: var(--texto-sm);
   color: var(--cor-texto-secundario);
 }
 
 .legenda::before {
   content: '';
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   margin-right: 6px;
-  border-radius: 2px;
+  border-radius: 3px;
   vertical-align: -1px;
 }
 

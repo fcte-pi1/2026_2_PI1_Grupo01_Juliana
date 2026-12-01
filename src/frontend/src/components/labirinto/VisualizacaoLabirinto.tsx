@@ -102,8 +102,8 @@ export function VisualizacaoLabirinto({
           <CelulaDestaque key={d.chave} {...d} canto={canto} />
         ))}
 
-        {!compacto &&
-          Array.from(ultimoPasso.values(), (p) => {
+        {/* Paredes também ao vivo: cada uma aparece animada quando o sensor a identifica */}
+        {Array.from(ultimoPasso.values(), (p) => {
             const { x, y } = canto(p)
             return (
               <g key={chave(p)}>
@@ -252,12 +252,14 @@ function Rotulo({ classe, celula, rotulo, canto }: Destaque & { canto: Canto }) 
 
 function Paredes({ x, y, mascara }: { x: number; y: number; mascara: number }) {
   const fim = LADO
+  // chave por lado: só a parede recém-identificada monta de novo e anima; as antigas ficam paradas.
+  // pathLength={1} deixa a animação de "desenhar" igual para qualquer tamanho de linha.
   return (
     <g className="labirinto__parede">
-      {mascara & PAREDE_N ? <line x1={x} y1={y} x2={x + fim} y2={y} /> : null}
-      {mascara & PAREDE_S ? <line x1={x} y1={y + fim} x2={x + fim} y2={y + fim} /> : null}
-      {mascara & PAREDE_L ? <line x1={x + fim} y1={y} x2={x + fim} y2={y + fim} /> : null}
-      {mascara & PAREDE_O ? <line x1={x} y1={y} x2={x} y2={y + fim} /> : null}
+      {mascara & PAREDE_N ? <line key="n" pathLength={1} x1={x} y1={y} x2={x + fim} y2={y} /> : null}
+      {mascara & PAREDE_S ? <line key="s" pathLength={1} x1={x} y1={y + fim} x2={x + fim} y2={y + fim} /> : null}
+      {mascara & PAREDE_L ? <line key="l" pathLength={1} x1={x + fim} y1={y} x2={x + fim} y2={y + fim} /> : null}
+      {mascara & PAREDE_O ? <line key="o" pathLength={1} x1={x} y1={y} x2={x} y2={y + fim} /> : null}
     </g>
   )
 }
