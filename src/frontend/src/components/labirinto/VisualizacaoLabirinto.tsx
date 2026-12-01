@@ -64,6 +64,7 @@ export function VisualizacaoLabirinto({
   }, [trajeto])
   const paredes = useMemo(() => paredesDasCelulas(trajeto), [trajeto])
   const trechos = useMemo(() => dividirEmTrechos(trajeto), [trajeto])
+  const segmentosDeRe = useMemo(() => identificarSegmentosDeRe(trechos), [trechos])
   const retomadas = useMemo(() => celulasDeRetomada(trechos, falhas), [trechos, falhas])
 
   const margemEsq = compacto ? MARGEM : MARGEM + MARGEM_EIXO
@@ -136,6 +137,18 @@ export function VisualizacaoLabirinto({
             y2={centro(novo[1]).cy}
           />
         )}
+        {segmentosDeRe.map(({ chave: chaveSegmento, origem, destino }) => (
+          <line
+            key={chaveSegmento}
+            className="labirinto__trajeto-re"
+            x1={centro(origem).cx}
+            y1={centro(origem).cy}
+            x2={centro(destino).cx}
+            y2={centro(destino).cy}
+          >
+            <title>{`Trecho de ré: ${nomeCelula(origem)} até ${nomeCelula(destino)}`}</title>
+          </line>
+        ))}
         {!compacto &&
           trechos.map((trecho, i) =>
             trecho.map((p) => (
@@ -164,6 +177,7 @@ export function VisualizacaoLabirinto({
         <figcaption className="labirinto__legenda">
           {!soRetomada && <span className="legenda legenda--trajeto">Tentativa 1</span>}
           <span className="legenda legenda--retomada">{inicioRetomada ? `Retomada em ${nomeCelula(inicioRetomada)}` : 'Retomada'}</span>
+          <span className="legenda legenda--re">Ré</span>
           <span className="legenda legenda--largada">Largada A1</span>
           <span className="legenda legenda--objetivo">Objetivo {nomeCelula(objetivo)}</span>
           <span className="legenda legenda--falha">Falha</span>
@@ -277,4 +291,38 @@ function Paredes({ x, y, mascara }: { x: number; y: number; mascara: number }) {
 
 function chave({ x, y }: Celula): string {
   return `${x},${y}`
+}
+
+interface SegmentoDeRe {
+  chave: string
+  origem: Celula
+  destino: Celula
+}
+
+/** Segmentos percorridos no sentido contrário ao primeiro percurso da mesma aresta. */
+function identificarSegmentosDeRe(trechos: PassoTrajeto[][]): SegmentoDeRe[] {
+  return trechos.flatMap((trecho, indiceTrecho) => {
+    const direcaoInicialPorAresta = new Map<string, string>()
+    const segmentos: SegmentoDeRe[] = []
+
+    for (let i = 1; i < trecho.length; i++) {
+      const origem = trecho[i - 1]
+      const destino = trecho[i]
+      if (Math.abs(origem.x - destino.x) + Math.abs(origem.y - destino.y) !== 1) continue
+
+      const chaveOrigem = chave(origem)
+      const chaveDestino = chave(destino)
+      const chaveAresta = [chaveOrigem, chaveDestino].sort().join('|')
+      const direcao = `${chaveOrigem}>${chaveDestino}`
+      const direcaoInicial = direcaoInicialPorAresta.get(chaveAresta)
+
+      if (direcaoInicial && direcaoInicial !== direcao) {
+        segmentos.push({ chave: `${indiceTrecho}-${destino.seq}`, origem, destino })
+      } else if (!direcaoInicial) {
+        direcaoInicialPorAresta.set(chaveAresta, direcao)
+      }
+    }
+
+    return segmentos
+  })
 }

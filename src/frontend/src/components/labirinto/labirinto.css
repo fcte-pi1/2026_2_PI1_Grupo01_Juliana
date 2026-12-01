@@ -1,6 +1,7 @@
 .labirinto {
   --cor-trajeto-tentativa: #3b82f6;
   --cor-trajeto-retomada: #7c3aed;
+  --cor-trajeto-re: #0e7490;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -178,6 +179,19 @@
   animation: labirinto-passo 0.3s ease-out;
 }
 
+.labirinto__trajeto-re {
+  fill: none;
+  stroke: var(--cor-trajeto-re);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 8 7;
+  pointer-events: none;
+}
+
+.labirinto--compacto .labirinto__trajeto-re {
+  stroke-width: 11;
+}
+
 @keyframes labirinto-passo {
   from {
     stroke-dashoffset: 100;
@@ -261,6 +275,18 @@
 
 .legenda--retomada::before {
   border-top: 4px solid var(--cor-trajeto-retomada);
+}
+
+.legenda--re::before {
+  width: 20px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cor-trajeto-re) 0 6px,
+    transparent 6px 10px
+  );
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px #0d1628;
 }
 
 .legenda--largada::before {
