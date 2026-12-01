@@ -113,13 +113,19 @@ export function VisualizacaoLabirinto({
             )
           })}
 
-        {trechos.map((trecho, i) => (
-          <polyline
-            key={i}
-            className={`labirinto__trajeto ${i > 0 || soRetomada ? 'labirinto__trajeto--retomada' : ''}`}
-            points={trecho.map((p) => `${centro(p).cx},${centro(p).cy}`).join(' ')}
-          />
-        ))}
+        {trechos.map((trecho, i) => {
+          const retomada = i > 0 || soRetomada
+          const classeTrecho = retomada ? 'labirinto__trecho--retomada' : ''
+          const classeTrajeto = `labirinto__trajeto ${retomada ? 'labirinto__trajeto--retomada' : ''}`
+          const pontos = trecho.map((p) => `${centro(p).cx},${centro(p).cy}`).join(' ')
+          return (
+            <g key={i} className={`labirinto__trecho ${classeTrecho}`}>
+              <polyline className="labirinto__trajeto-contorno" points={pontos} />
+              <polyline className="labirinto__trajeto-halo" points={pontos} />
+              <polyline className={classeTrajeto} points={pontos} />
+            </g>
+          )
+        })}
         {novo && (
           <line
             key={novo[1].seq}
@@ -133,7 +139,12 @@ export function VisualizacaoLabirinto({
         {!compacto &&
           trechos.map((trecho, i) =>
             trecho.map((p) => (
-              <circle key={`${i}-${p.seq}`} className="labirinto__no" {...centro(p)} r={7} />
+              <circle
+                key={`${i}-${p.seq}`}
+                className={`labirinto__no ${i > 0 || soRetomada ? 'labirinto__no--retomada' : ''}`}
+                {...centro(p)}
+                r={7}
+              />
             )),
           )}
 

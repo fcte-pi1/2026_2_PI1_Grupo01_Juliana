@@ -1,4 +1,6 @@
 .labirinto {
+  --cor-trajeto-tentativa: #3b82f6;
+  --cor-trajeto-retomada: #7c3aed;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -134,21 +136,40 @@
   stroke-width: 6;
 }
 
-/* Trajeto: uma linha por trecho, tentativa 1 em azul e retomadas em roxo */
+/* O contorno escuro e o halo claro mantêm a linha legível sobre paredes e células. */
+.labirinto__trajeto-contorno,
+.labirinto__trajeto-halo,
 .labirinto__trajeto {
   fill: none;
-  stroke: #3b82f6;
-  stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.labirinto__trajeto-contorno {
+  stroke: #0d1628;
+  stroke-width: 24;
+}
+
+.labirinto__trajeto-halo {
+  stroke: #f8fafc;
+  stroke-width: 18;
+}
+
+.labirinto__trajeto {
+  stroke: var(--cor-trajeto-tentativa);
+  stroke-width: 12;
+}
+
+.labirinto__trecho--retomada .labirinto__trajeto {
+  stroke: var(--cor-trajeto-retomada);
+}
+
 .labirinto--compacto .labirinto__trajeto {
-  stroke-width: 14;
+  stroke-width: 16;
 }
 
 .labirinto__trajeto--retomada {
-  stroke: #a78bfa;
+  stroke: var(--cor-trajeto-retomada);
 }
 
 /* O trecho do último passo cresce da célula anterior até a nova */
@@ -167,7 +188,14 @@
 }
 
 .labirinto__no {
-  fill: #e2e8f0;
+  fill: var(--cor-trajeto-tentativa);
+  stroke: #f8fafc;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 1px #0d1628);
+}
+
+.labirinto__no--retomada {
+  fill: var(--cor-trajeto-retomada);
 }
 
 .labirinto__robo {
@@ -218,12 +246,21 @@
   vertical-align: -1px;
 }
 
+.legenda--trajeto::before,
+.legenda--retomada::before {
+  width: 20px;
+  background: transparent;
+  height: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px #0d1628;
+}
+
 .legenda--trajeto::before {
-  background: #3b82f6;
+  border-top: 4px solid var(--cor-trajeto-tentativa);
 }
 
 .legenda--retomada::before {
-  background: #a78bfa;
+  border-top: 4px solid var(--cor-trajeto-retomada);
 }
 
 .legenda--largada::before {
