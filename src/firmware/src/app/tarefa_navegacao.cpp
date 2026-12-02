@@ -38,6 +38,7 @@
 #include "sensores.h"
 #include "sinal.h"
 #include "telemetria_nav.h"
+#include "velocidade.h"
 
 #ifdef HAL_SIMULADA
 #include "sim_mundo.h"
@@ -443,7 +444,7 @@ void tarefa_navegacao(void *parametro)
             amostra.tel.y = (uint8_t)(em_movimento ? corrida.ultimo_y : corrida.nav.y);
             amostra.tel.rumo = telemetria_rumo_do_nav(corrida.nav.direcao);
             amostra.tel.bat_mv = bateria_mv(&bateria);
-            amostra.tel.vel_mm_s = 0;
+            amostra.tel.vel_mm_s = telemetria_vel_das_rodas(vel_mm_s(MOTOR_ESQ), vel_mm_s(MOTOR_DIR));
             amostra.tel.eixo_longo = CONTRATO_EIXO_DESCONHECIDO;
             amostra.em_movimento = corrida_em_movimento(&corrida);
             app_publicar_amostra(&amostra);
