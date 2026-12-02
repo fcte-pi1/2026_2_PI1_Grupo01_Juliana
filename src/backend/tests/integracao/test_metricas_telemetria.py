@@ -317,3 +317,62 @@ def test_metricas_finais_no_sucesso(client, db_session: Session):
     assert tentativa.consumo_bateria == Decimal("0")
     assert execucao.status == "concluida"
     assert execucao.tempo_total_s == Decimal("30")
+
+
+def _tel_bateria(seq: int, bat_mv: int, vel_mm_s: int = 200) -> str:
+    campos = {"tipo": "tel", "estado": "running", "x": 0, "y": 0, "rumo": "N"}
+    return _evento(seq, campos | {"bat_mv": bat_mv, "vel_mm_s": vel_mm_s, "eixo_longo": None})
+
+
+def test_bateria_so_desce_durante_a_execucao(client, db_session: Session, monkeypatch):
+    """A tensão cai com os motores ligados e volta quando o robô para.
+
+    Em 02/12 a tela oscilou com isso e o consumo chegou a -21: a leitura final ficou
+    acima da inicial. Uma leitura maior ou igual à anterior é ignorada.
+    """
+    criado = _nova_execucao(client, db_session)
+    tentativa, inicio = _alinhar_inicio(client, db_session, criado["execucao_id"])
+
+    ao_vivo: list[dict] = []
+    monkeypatch.setattr(
+        client.app.state.ingestao_telemetria.publicador,
+        "publicar",
+        lambda _canal, eventos: ao_vivo.extend(
+            json.loads(e.dados) for e in eventos if e.tipo == "telemetria"
+        ),
+    )
+
+    for seq, bat_mv in enumerate([7800, 7700, 7821, 7650, 7900], start=2):
+        _telemetria(client, _tel_bateria(seq, bat_mv), inicio + timedelta(seconds=seq))
+
+    db_session.refresh(tentativa)
+    assert [evento["bateria"] for evento in ao_vivo] == [7800, 7700, 7700, 7650, 7650]
+    assert [evento["velocidade"] for evento in ao_vivo] == [200] * 5
+    leituras = client.get(f"/execucoes/{criado['execucao_id']}").json()["leituras"]
+    assert [leitura["bateria"] for leitura in leituras] == [7800, 7700, 7700, 7650, 7650]
+    assert tentativa.bateria_inicial == Decimal("7800")
+    assert tentativa.bateria_final == Decimal("7650")
+    assert tentativa.consumo_bateria == Decimal("150")
+    assert tentativa.consumo_bateria_pct >= 0
+
+
+def test_bateria_sem_leitura_nao_zera_o_nivel(client, db_session: Session):
+    """O firmware manda 0 enquanto a média do ADC não tem amostra."""
+    criado = _nova_execucao(client, db_session)
+    tentativa, inicio = _alinhar_inicio(client, db_session, criado["execucao_id"])
+
+    for seq, bat_mv in enumerate([7800, 0, 7750], start=2):
+        _telemetria(client, _tel_bateria(seq, bat_mv), inicio + timedelta(seconds=seq))
+
+    db_session.refresh(tentativa)
+    assert tentativa.bateria_final == Decimal("7750")
+
+
+def test_velocidade_da_tel_chega_na_consulta(client, db_session: Session):
+    criado = _nova_execucao(client, db_session)
+    _, inicio = _alinhar_inicio(client, db_session, criado["execucao_id"])
+
+    _telemetria(client, _tel_bateria(2, 7800, vel_mm_s=187), inicio + timedelta(seconds=2))
+
+    leituras = client.get(f"/execucoes/{criado['execucao_id']}").json()["leituras"]
+    assert leituras[-1]["velocidade"] == 187

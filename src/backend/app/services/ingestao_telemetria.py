@@ -10,7 +10,7 @@ from decimal import Decimal
 from app.models import HealthCheck, HealthCheckItem, LeituraTelemetria, PassoTrajeto, Tentativa
 from app.repositories.repositorio import Repositorio
 from app.repositories.telemetria import TelemetriaRepository
-from app.services.atualizacao_metricas import recalcular_parciais
+from app.services.atualizacao_metricas import bateria_que_so_desce, recalcular_parciais
 from app.services.evento_health_check import CANAL_HEALTH_CHECK, evento_health_check
 from app.services.fabrica_eventos import OrigemTelemetria, criar_eventos
 from app.services.gerenciador_execucoes import GerenciadorExecucoes
@@ -215,6 +215,8 @@ class IngestaoTelemetria:
         agora_backend: datetime,
     ) -> list[EventoSSE]:
         ordem = TelemetriaRepository(sessao).proxima_ordem_leitura(tentativa.tentativa_id)
+        # a leitura, o consumo e o evento SSE levam a mesma tensão, que só desce
+        tel = tel.model_copy(update={"bat_mv": bateria_que_so_desce(tentativa, tel.bat_mv)})
         leitura = LeituraTelemetria(
             tentativa_id=tentativa.tentativa_id,
             ordem=ordem,
