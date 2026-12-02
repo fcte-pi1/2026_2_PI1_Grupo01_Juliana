@@ -10,6 +10,7 @@ import { BlocoHealthCheck } from '../components/telemetria/BlocoHealthCheck'
 import { CartaoMetrica } from '../components/telemetria/CartaoMetrica'
 import { useExecucao } from '../hooks/useExecucao'
 import { formatarDataHora, formatarMedicao, formatarNumeroExecucao, formatarTempo, LIMITE_TENTATIVAS } from '../utils/formatacao'
+import { velocidadeMediaDaTentativa } from '../utils/velocidadeMedia'
 import { tentativaAtual } from './inicio/estadoInicio'
 
 /** Rota `/execucoes/:id`: detalhe da execução com trajeto e tentativas (FRONT-06, RF02, RF05). */
@@ -35,6 +36,7 @@ export function DetalheExecucao() {
 
   const [largura, altura] = execucao.labirinto.split('x').map(Number)
   const ultima = tentativaAtual(execucao)
+  const velocidades = new Map(execucao.tentativas.map((t) => [t.tentativa_id, velocidadeMediaDaTentativa(execucao, t)]))
   const selecionada = execucao.tentativas.find((t) => t.attempt_index === tentativaMapa) ?? null
   // o filtro só recorta o trajeto; falhas, métricas e tentativas continuam todas na tela
   const passosSelecionada = selecionada ? passosDaTentativa(execucao.trajeto, execucao.tentativas, selecionada.attempt_index) : []
@@ -143,7 +145,7 @@ export function DetalheExecucao() {
                     </td>
                     <td className="alinhar-direita">{t.tempo_s !== null ? formatarTempo(t.tempo_s) : '—'}</td>
                     <td className="alinhar-direita">
-                      {t.velocidade_media !== null ? `${formatarMedicao(t.velocidade_media)} m/s` : '—'}
+                      {velocidades.get(t.tentativa_id) != null ? `${formatarMedicao(velocidades.get(t.tentativa_id)!)} m/s` : '—'}
                     </td>
                     <td className="alinhar-direita">{t.consumo_bateria == null ? '—' : `${formatarMedicao(t.consumo_bateria)} mV`}</td>
                     <td className="alinhar-direita">{t.consumo_bateria_pct == null ? '—' : `${formatarMedicao(t.consumo_bateria_pct)} p.p.`}</td>

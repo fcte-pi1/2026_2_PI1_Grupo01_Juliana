@@ -176,7 +176,7 @@
 /* O trecho do último passo cresce da célula anterior até a nova */
 .labirinto__trajeto--novo {
   stroke-dasharray: 100;
-  animation: labirinto-passo 0.3s ease-out;
+  animation: labirinto-passo var(--duracao-passo, 0.3s) linear;
 }
 
 .labirinto__trajeto-re {
@@ -190,6 +190,34 @@
 
 .labirinto--compacto .labirinto__trajeto-re {
   stroke-width: 11;
+}
+
+/* Ao vivo, a linha inteira cresce uma célula, no mesmo ritmo do marcador */
+.labirinto__trecho--crescendo polyline {
+  animation: labirinto-crescer var(--duracao-passo, 0.3s) linear;
+}
+
+/* A marca de ré só aparece quando o marcador termina o trecho */
+.labirinto--compacto .labirinto__trajeto-re {
+  animation: labirinto-re var(--duracao-passo, 0.3s) step-end;
+}
+
+@keyframes labirinto-crescer {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes labirinto-re {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes labirinto-passo {
@@ -217,7 +245,7 @@
   stroke: #dcfce7;
   stroke-width: 4;
   transition:
-    transform 0.3s ease-out,
+    transform var(--duracao-passo, 0.3s) linear,
     fill 0.3s;
 }
 
@@ -227,7 +255,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .labirinto__trajeto--novo {
+  .labirinto__trajeto--novo,
+  .labirinto__trecho--crescendo polyline,
+  .labirinto--compacto .labirinto__trajeto-re {
     animation: none;
   }
 
@@ -241,52 +271,56 @@
   }
 }
 
+/* Duas linhas alinhadas: os caminhos em cima, os pontos do mapa embaixo */
 .labirinto__legenda {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
   justify-content: center;
-  gap: var(--esp-2) var(--esp-4);
+  gap: var(--esp-2) var(--esp-6);
+  margin-top: var(--esp-3);
   font-size: var(--texto-sm);
   color: var(--cor-texto-secundario);
 }
 
-.legenda::before {
-  content: '';
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 6px;
-  border-radius: 3px;
-  vertical-align: -1px;
+.legenda {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
 }
 
-.legenda--trajeto::before,
-.legenda--retomada::before {
-  width: 20px;
-  background: transparent;
-  height: 0;
-  border-radius: 999px;
-  box-shadow: 0 0 0 1px #0d1628;
+.legenda::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
 .legenda--trajeto::before {
-  border-top: 4px solid var(--cor-trajeto-tentativa);
+  background: var(--cor-trajeto-tentativa);
 }
 
 .legenda--retomada::before {
-  border-top: 4px solid var(--cor-trajeto-retomada);
+  background: var(--cor-trajeto-retomada);
 }
 
 .legenda--re::before {
-  width: 20px;
-  height: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--cor-trajeto-re) 0 6px,
-    transparent 6px 10px
-  );
-  border-radius: 999px;
-  box-shadow: 0 0 0 1px #0d1628;
+  background: var(--cor-trajeto-re);
+}
+
+.legenda--largada {
+  grid-column: 1;
+}
+
+@media (max-width: 420px) {
+  .labirinto__legenda {
+    gap: var(--esp-2) var(--esp-3);
+    font-size: 0.75rem;
+  }
+
+  .legenda {
+    gap: 6px;
+  }
 }
 
 .legenda--largada::before {

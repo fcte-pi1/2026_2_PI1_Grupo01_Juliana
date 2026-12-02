@@ -1,6 +1,7 @@
-import { memo, useMemo } from 'react'
+import { memo, useMemo, type CSSProperties } from 'react'
 import type { Celula, PassoTrajeto } from '../../api/tipos'
 import { nomeCelula } from '../../utils/formatacao'
+import { segundosDaUltimaCelula } from '../../utils/velocidadeMedia'
 import {
   celulasDeRetomada, deduzirEixo, dimensoes, dividirEmTrechos, eixoParaGrade, paredesDasCelulas,
   PAREDE_L, PAREDE_N, PAREDE_O, PAREDE_S, type EixoLongo, type FalhaNoMapa,
@@ -12,6 +13,9 @@ const LADO = 100
 const FOLGA = 6
 const MARGEM = 20
 const MARGEM_EIXO = 36
+/** Limites da animação de um passo, em segundos; 1,5 s é uma célula a 120 mm/s (regulagem de pista). */
+const PASSO_MIN_S = 0.3
+const PASSO_MAX_S = 1.5
 
 interface VisualizacaoLabirintoProps {
   largura: number
@@ -86,9 +90,13 @@ export function VisualizacaoLabirinto({
   // cada falha fecha um trecho; sem retomada depois dela, o robô parou ali
   const roboFalhou = falhouInformado ?? (trechos.length > 0 && falhas.length >= trechos.length)
   const novo = trajeto.length >= 2 && !trajeto.at(-1)!.retomada ? trajeto.slice(-2) : null
+  // ao vivo, o marcador anda no ritmo da última célula do robô
+  const ritmo = compacto ? segundosDaUltimaCelula(trajeto) : null
+  const estilo = ritmo === null ? undefined
+    : { '--duracao-passo': `${Math.min(Math.max(ritmo, PASSO_MIN_S), PASSO_MAX_S)}s` } as CSSProperties
 
   return (
-    <figure className={`labirinto ${compacto ? 'labirinto--compacto' : ''}`}>
+    <figure className={`labirinto ${compacto ? 'labirinto--compacto' : ''}`} style={estilo}>
       <svg
         className="labirinto__svg"
         viewBox={`0 0 ${larguraSvg} ${alturaSvg}`}
@@ -119,11 +127,15 @@ export function VisualizacaoLabirinto({
           const classeTrecho = retomada ? 'labirinto__trecho--retomada' : ''
           const classeTrajeto = `labirinto__trajeto ${retomada ? 'labirinto__trajeto--retomada' : ''}`
           const pontos = trecho.map((p) => `${centro(p).cx},${centro(p).cy}`).join(' ')
+          // ao vivo, a linha cresce junto do marcador: pathLength conta em células e só a última é animada
+          const crescendo = ritmo !== null && i === trechos.length - 1
+          const celulas = trecho.length - 1
+          const medida = crescendo ? { pathLength: celulas, style: { strokeDasharray: celulas } } : {}
           return (
-            <g key={i} className={`labirinto__trecho ${classeTrecho}`}>
-              <polyline className="labirinto__trajeto-contorno" points={pontos} />
-              <polyline className="labirinto__trajeto-halo" points={pontos} />
-              <polyline className={classeTrajeto} points={pontos} />
+            <g key={crescendo ? `${i}-${trecho.at(-1)!.seq}` : i} className={`labirinto__trecho ${classeTrecho} ${crescendo ? 'labirinto__trecho--crescendo' : ''}`}>
+              <polyline className="labirinto__trajeto-contorno" points={pontos} {...medida} />
+              <polyline className="labirinto__trajeto-halo" points={pontos} {...medida} />
+              <polyline className={classeTrajeto} points={pontos} {...medida} />
             </g>
           )
         })}

@@ -97,9 +97,29 @@
   font-size: clamp(2.25rem, 1.6rem + 2vw, 2.75rem);
 }
 
+.tempo__total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--esp-2);
+}
+
 .tempo__total .mono {
-  font-size: var(--texto-lg);
+  font-size: var(--texto-md);
   font-weight: 700;
+}
+
+/* Ao vivo: cronômetro de um lado, tempo da execução e limite do outro. */
+.metricas-tempo-real:not(.metricas-tempo-real--compactas) .tempo--principal {
+  grid-template-columns: auto minmax(0, 320px);
+  justify-content: space-between;
+  gap: var(--esp-6);
+  padding: var(--esp-3) var(--esp-4);
+}
+
+.tempo--principal .barra {
+  height: 4px;
 }
 
 .metricas-tempo-real--compactas {
@@ -133,7 +153,7 @@
 .trajeto-ao-vivo .labirinto {
   width: 100%;
   max-width: 520px;
-  margin: 0 auto var(--esp-4);
+  margin: 0 auto;
 }
 
 .cartao--retomada {
@@ -160,7 +180,26 @@
 
 .execucao-tempo-real .resumo-execucao,
 .execucao-tempo-real .etapas {
-  padding: var(--esp-3) var(--esp-4);
+  padding: 10px var(--esp-4);
+}
+
+/* Resumo em texto corrido, sem caixinhas */
+.execucao-tempo-real .resumo-execucao {
+  gap: var(--esp-1) var(--esp-2);
+}
+
+.execucao-tempo-real .resumo-execucao > .chip {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-sm);
+}
+
+.execucao-tempo-real .resumo-execucao > .chip:not(:last-child)::after {
+  content: '·' / '';
+  margin-left: var(--esp-1);
+  color: var(--cor-texto-suave);
 }
 
 .painel-tempo-real.pagina-duas-colunas {
@@ -185,6 +224,56 @@
 @media (max-width: 420px) {
   .metricas-tempo-real {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ao vivo, em uma coluna: tempo e métricas, depois o mapa e só então o resto */
+@media (max-width: 1100px) {
+  .painel-tempo-real:not(.painel-tempo-real--encerrada) > .coluna {
+    display: contents;
+  }
+
+  .painel-tempo-real:not(.painel-tempo-real--encerrada) > .coluna > * {
+    order: 3;
+    min-width: 0;
+  }
+
+  .painel-tempo-real:not(.painel-tempo-real--encerrada) > .coluna > .metricas-tempo-real {
+    order: 1;
+  }
+
+  .painel-tempo-real:not(.painel-tempo-real--encerrada) > .coluna > .trajeto-ao-vivo {
+    order: 2;
+  }
+
+  .trajeto-ao-vivo .labirinto--compacto .labirinto__svg {
+    max-height: 46vh;
+  }
+}
+
+/* No celular, as três métricas ficam lado a lado e menores */
+@media (max-width: 720px) {
+  .metricas-tempo-real:not(.metricas-tempo-real--compactas) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--esp-2);
+  }
+
+  .metricas-tempo-real:not(.metricas-tempo-real--compactas) .metrica {
+    padding: 10px;
+  }
+
+  .metricas-tempo-real:not(.metricas-tempo-real--compactas) .metrica__valor {
+    font-size: 1.125rem;
+  }
+
+  .metricas-tempo-real:not(.metricas-tempo-real--compactas) .metrica__unidade,
+  .metricas-tempo-real:not(.metricas-tempo-real--compactas) .metrica .texto-suave {
+    font-size: var(--texto-xs);
+  }
+
+  .metricas-tempo-real:not(.metricas-tempo-real--compactas) .metrica .rotulo {
+    font-size: 0.625rem;
+    letter-spacing: 0;
   }
 }
 
@@ -422,31 +511,52 @@
   margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--esp-4);
+  gap: var(--esp-2);
   padding: var(--esp-4) var(--esp-5);
 }
 
 .etapas__item {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--esp-3);
+  gap: var(--esp-2);
+  min-width: 0;
   font-size: var(--texto-sm);
 }
 
-.etapas__item p {
+.etapas__item strong {
+  font-weight: 500;
+}
+
+.etapas__item--atual strong {
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.etapas__item--pendente strong {
   color: var(--cor-texto-suave);
+}
+
+/* Só o detalhe da falha fica visível; os outros seguem disponíveis ao leitor de tela */
+.etapas__item:not(.etapas__item--falha) p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .etapas__marcador {
   flex: none;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 1px solid var(--cor-borda-forte);
   font-family: var(--fonte-mono);
-  font-size: var(--texto-sm);
+  font-size: var(--texto-xs);
   color: var(--cor-texto-suave);
 }
 
@@ -456,19 +566,10 @@
   color: var(--cor-sucesso);
 }
 
-.etapas__item--feita p {
-  color: var(--cor-sucesso);
-}
-
 .etapas__item--atual .etapas__marcador {
   border-color: transparent;
   background: var(--cor-primaria);
   color: #fff;
-  box-shadow: 0 0 0 4px var(--cor-primaria-suave);
-}
-
-.etapas__item--atual p {
-  color: var(--cor-primaria);
 }
 
 .etapas__item--falha .etapas__marcador {
@@ -482,8 +583,16 @@
 }
 
 @media (max-width: 720px) {
-  .etapas {
+  .metricas-tempo-real:not(.metricas-tempo-real--compactas) .tempo--principal {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-2);
+  }
+
+  .etapas__item {
+    flex-direction: column;
+    gap: var(--esp-1);
+    font-size: var(--texto-xs);
+    text-align: center;
   }
 }
 

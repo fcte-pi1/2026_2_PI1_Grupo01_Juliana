@@ -39,11 +39,6 @@ export function PainelAoVivo({ execucao, tentativa, labirinto, agora }: PainelAo
               falhas={falhasDasTentativas(execucao.tentativas)}
               compacto
             />
-            <p className="texto-suave espaco-acima">
-              O trajeto é desenhado célula a célula na grade do labirinto escolhido. Se o lado longo estiver na vertical, o mapa
-              acompanha quando o robô sair do canto da largada. Cada parede aparece, com animação, assim que o sensor a identifica;
-              os rótulos aparecem quando a tentativa terminar.
-            </p>
           </section>
           <CartaoComunicacao ultimaMensagemEm={execucao.ultima_mensagem_em} />
         </div>

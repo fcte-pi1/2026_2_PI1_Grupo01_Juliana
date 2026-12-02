@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Execucao, Tentativa } from '../../api/tipos'
 import { formatarMedicao, formatarTempo, LIMITE_EXECUCAO_S, nomeCelula } from '../../utils/formatacao'
+import { velocidadeEstimada, velocidadeMediaDaTentativa } from '../../utils/velocidadeMedia'
 import { CartaoMetrica } from './CartaoMetrica'
 
 interface MetricasTempoRealProps {
@@ -24,6 +25,10 @@ export function MetricasTempoReal({ execucao, tentativa, agora, compacta = false
     ? tentativa.bateria_final
     : ultima?.bateria ?? tentativa?.health_check.find((item) => item.componente === 'bateria')?.valor_lido
   const percentual = ultima?.bateria === bateria ? ultima?.bateria_pct : null
+  const velocidadeMedia = tentativa ? velocidadeMediaDaTentativa(execucao, tentativa, agora) : null
+  // o firmware envia 0 na velocidade; com a tentativa aberta, estima pela última célula
+  const estimada = tentativa && tentativaAberta && !ultima?.velocidade ? velocidadeEstimada(execucao, tentativa, agora) : null
+  const velocidade = estimada ?? ultima?.velocidade
   const visitadas = new Set(execucao.trajeto.map((passo) => `${passo.x},${passo.y}`)).size
 
   return (
@@ -34,26 +39,24 @@ export function MetricasTempoReal({ execucao, tentativa, agora, compacta = false
           <p className="tempo__cronometro mono">
             {tempoTentativa === null ? '—' : formatarTempo(tempoTentativa)}<span className="metrica__unidade">min:s</span>
           </p>
-          <p className="texto-suave">{tentativaAberta ? 'desde o início desta tentativa' : 'tempo final informado pelo servidor'}</p>
+          {!tentativaAberta && <p className="texto-suave">tempo final informado pelo servidor</p>}
         </div>
         <div className="tempo__limite">
           <section className="tempo__total">
             <span className="rotulo">Tempo da execução</span>
-            <p className="mono">{tempoExecucao === null ? '—' : formatarTempo(tempoExecucao)}<span className="metrica__unidade">min:s</span></p>
+            <p className="mono">{tempoExecucao === null ? '—' : formatarTempo(tempoExecucao)}</p>
           </section>
-          <div className="tempo__linha">
-            <span className="rotulo">Limite de 10 min</span>
-            <span className="texto-suave">restam <strong className="mono">{tempoExecucao === null ? '—' : formatarTempo(Math.max(LIMITE_EXECUCAO_S - tempoExecucao, 0))}</strong></span>
-          </div>
           <div className="barra"><div className="barra__preenchida" style={{ width: `${tempoExecucao === null ? 0 : Math.min(tempoExecucao / LIMITE_EXECUCAO_S, 1) * 100}%` }} /></div>
-          <p className="texto-suave">10 min por execução, incluindo intervalos.</p>
+          <p className="tempo__linha texto-suave">
+            <span>restam <strong className="mono">{tempoExecucao === null ? '—' : formatarTempo(Math.max(LIMITE_EXECUCAO_S - tempoExecucao, 0))}</strong> de {LIMITE_EXECUCAO_S / 60} min</span>
+          </p>
         </div>
       </section>
       <CartaoMetrica
         rotulo="Velocidade"
-        valor={ultima?.velocidade == null ? '—' : formatarMedicao(ultima.velocidade)}
-        unidade="mm/s"
-        detalhe={`Velocidade média: ${tentativa?.velocidade_media == null ? '—' : `${formatarMedicao(tentativa.velocidade_media)} m/s`}`}
+        valor={velocidade == null ? '—' : formatarMedicao(velocidade)}
+        unidade={estimada === null ? 'mm/s' : 'mm/s (estimada)'}
+        detalhe={`Velocidade média: ${velocidadeMedia === null ? '—' : `${formatarMedicao(velocidadeMedia)} m/s`}`}
       />
       <CartaoMetrica
         rotulo="Bateria"
