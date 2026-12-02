@@ -241,7 +241,7 @@ def test_reconectar_fecha_e_reabre_sem_esperar(tmp_path):
 
 
 def test_silencio_na_porta_aberta_reabre(tmp_path):
-    """No Windows a porta COM do Bluetooth não dá erro quando o robô some: só para de chegar dado."""
+    """No Windows a porta COM do Bluetooth não dá erro quando o robô some: só param os dados."""
     parar = threading.Event()
     agora = [0.0]
 
@@ -293,7 +293,12 @@ def test_dado_chegando_nao_conta_como_silencio(tmp_path):
     fila = Fila(100)
     auditoria = Auditoria(tmp_path, relogio=lambda: INICIO)
     leitora = Leitora(
-        "COM8", fila, auditoria, abrir=lambda _porta: porta, relogio=Relogio(), tique=lambda: agora[0]
+        "COM8",
+        fila,
+        auditoria,
+        abrir=lambda _porta: porta,
+        relogio=Relogio(),
+        tique=lambda: agora[0],
     )
 
     leitora.rodar(parar)

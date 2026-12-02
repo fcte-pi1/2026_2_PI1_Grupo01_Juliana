@@ -14,9 +14,10 @@ from ponte.fila import Fila, classificar
 
 ERROS_DA_PORTA = (serial.SerialException, OSError)
 
-# O robô manda uma `tel` por segundo. No Windows, quando o Bluetooth cai (robô desligado ou reiniciado), a porta
-# COM do SPP continua aberta e a leitura só devolve vazio, sem erro: sem este limite a ponte ficaria "conectada"
-# para sempre, sem receber nada e sem entregar os comandos da tela. Passado o silêncio, a porta é reaberta.
+# O robô manda uma `tel` por segundo. No Windows, quando o Bluetooth cai (robô desligado ou
+# reiniciado), a porta COM do SPP continua aberta e a leitura só devolve vazio, sem erro: sem este
+# limite a ponte ficaria "conectada" para sempre, sem receber nada e sem entregar os comandos da
+# tela. Passado o silêncio, a porta é reaberta.
 SILENCIO_MAXIMO_S = 5.0
 
 
@@ -81,9 +82,10 @@ class Leitora:
             return self._porta is not None
 
     def reconectar(self) -> None:
-        """Pede para fechar a porta e reabrir sem esperar. Quem fecha é a thread da leitura, na volta da
-        leitura em curso (até 0,2 s): no Windows, fechar a porta do Bluetooth de outra thread, com uma leitura
-        pendente, deixou a porta presa e a reabertura falhou com "Acesso negado" até reiniciar a ponte."""
+        """Pede para fechar a porta e reabrir sem esperar. Quem fecha é a thread da leitura, na
+        volta da leitura em curso (até 0,2 s): no Windows, fechar a porta do Bluetooth de outra
+        thread, com uma leitura pendente, deixou a porta presa e a reabertura falhou com
+        "Acesso negado" até reiniciar a ponte."""
         self._reabrir_ja.set()
         self._auditoria.registrar("CONEXAO", "reconexao pedida pela tela")
 
