@@ -25,6 +25,13 @@ extern "C" {
 contrato_rumo_t telemetria_rumo_do_nav(nav_direcao_t direcao);
 
 /*
+ * vel_mm_s da tel a partir da medida de cada roda (vel_mm_s do controle): a
+ * velocidade do centro do robô, em módulo. Girando no lugar vale 0. Limitada a
+ * 2000, o máximo do contrato: acima disso o backend descarta a tel inteira.
+ */
+uint16_t telemetria_vel_das_rodas(float esq_mm_s, float dir_mm_s);
+
+/*
  * Máscara absoluta (soma de CONTRATO_PAREDE_*) das paredes vistas virado para
  * direcao. Com o lado NAV_LADO_ESQUERDA o x positivo fica à esquerda do robô,
  * então as laterais trocam; o lado indefinido vale como direita. A parede de
