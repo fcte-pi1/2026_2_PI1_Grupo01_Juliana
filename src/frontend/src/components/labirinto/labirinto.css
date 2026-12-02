@@ -249,6 +249,13 @@
     fill 0.3s;
 }
 
+.labirinto__robo-seta {
+  fill: #0d1628;
+  stroke: #f8fafc;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
 .labirinto__robo--falha {
   fill: #ef4444;
   stroke: #fee2e2;

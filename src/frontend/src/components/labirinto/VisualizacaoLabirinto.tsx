@@ -1,5 +1,5 @@
 import { memo, useMemo, type CSSProperties } from 'react'
-import type { Celula, PassoTrajeto } from '../../api/tipos'
+import type { Celula, PassoTrajeto, Rumo } from '../../api/tipos'
 import { nomeCelula } from '../../utils/formatacao'
 import { segundosDaUltimaCelula } from '../../utils/velocidadeMedia'
 import {
@@ -31,6 +31,8 @@ interface VisualizacaoLabirintoProps {
   celulaAtual?: Celula | null
   /** Posição reconciliada pelo REST/SSE, inclusive uma falha após o último passo gravado. */
   posicaoAtual?: Celula | null
+  /** Direção informada pela telemetria, desenhada como seta no marcador. */
+  rumo?: Rumo | null
   /** Células de falha de cada tentativa, destacadas em vermelho (RF15). */
   falhas?: FalhaNoMapa[]
   /** Esconde eixos, rótulos e legenda (miniatura). */
@@ -51,6 +53,7 @@ export function VisualizacaoLabirinto({
   trajeto,
   celulaAtual,
   posicaoAtual,
+  rumo = null,
   falhas = [],
   compacto = false,
   soRetomada = false,
@@ -176,13 +179,14 @@ export function VisualizacaoLabirinto({
         {!compacto && destaques.map((d) => <Rotulo key={d.chave} {...d} canto={canto} />)}
 
         {robo && (
-          <circle
+          <g
             className={`labirinto__robo ${roboFalhou ? 'labirinto__robo--falha' : ''}`}
-            r={compacto ? 22 : 16}
-            style={{ transform: `translate(${centro(robo).cx}px, ${centro(robo).cy}px)` }}
+            transform={`translate(${centro(robo).cx} ${centro(robo).cy}) rotate(${anguloDoRumo(rumo)})`}
           >
-            <title>{`Robô em ${nomeCelula(robo)}${roboFalhou ? ' · falhou' : ''}`}</title>
-          </circle>
+            <title>{`Robô em ${nomeCelula(robo)}${rumo ? ` · apontado para ${nomeRumo(rumo)}` : ''}${roboFalhou ? ' · falhou' : ''}`}</title>
+            <circle r={compacto ? 22 : 16} />
+            {rumo && <path className="labirinto__robo-seta" d="M 0 -13 L -5 -3 L 0 -5 L 5 -3 Z" />}
+          </g>
         )}
       </svg>
       {!compacto && (
@@ -303,6 +307,19 @@ function Paredes({ x, y, mascara }: { x: number; y: number; mascara: number }) {
 
 function chave({ x, y }: Celula): string {
   return `${x},${y}`
+}
+
+function anguloDoRumo(rumo: Rumo | null): number {
+  switch (rumo) {
+    case 'L': return 90
+    case 'S': return 180
+    case 'O': return 270
+    default: return 0
+  }
+}
+
+function nomeRumo(rumo: Rumo): string {
+  return { N: 'norte', S: 'sul', L: 'leste', O: 'oeste' }[rumo]
 }
 
 interface SegmentoDeRe {

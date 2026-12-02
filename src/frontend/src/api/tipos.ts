@@ -8,6 +8,7 @@ export type StatusExecucao = components['schemas']['StatusExecucao']
 
 /** Lado em que o 8x4 ou o 12x4 se estende, informado pelo backend. */
 export type EixoLongo = components['schemas']['EixoLongo']
+export type Rumo = components['schemas']['Rumo']
 
 export type StatusTentativa = components['schemas']['StatusTentativa']
 

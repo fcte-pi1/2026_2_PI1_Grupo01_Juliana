@@ -35,7 +35,8 @@ export function PainelAoVivo({ execucao, tentativa, labirinto, agora }: PainelAo
               eixoLongo={execucao.eixo_longo}
               trajeto={execucao.trajeto}
               celulaAtual={celula ?? null}
-              posicaoAtual={execucao.celula_atual}
+              posicaoAtual={execucao.celula_atual ?? execucao.leituras.at(-1) ?? null}
+              rumo={execucao.leituras.at(-1)?.rumo}
               falhas={falhasDasTentativas(execucao.tentativas)}
               compacto
             />

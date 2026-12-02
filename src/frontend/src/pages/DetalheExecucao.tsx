@@ -36,6 +36,10 @@ export function DetalheExecucao() {
 
   const [largura, altura] = execucao.labirinto.split('x').map(Number)
   const ultima = tentativaAtual(execucao)
+  const falhaAtual = ultima?.falha
+  const posicaoAtual = falhaAtual
+    ? { x: falhaAtual.celula_x, y: falhaAtual.celula_y }
+    : execucao.celula_atual ?? execucao.leituras.at(-1) ?? null
   const velocidades = new Map(execucao.tentativas.map((t) => [t.tentativa_id, velocidadeMediaDaTentativa(execucao, t)]))
   const selecionada = execucao.tentativas.find((t) => t.attempt_index === tentativaMapa) ?? null
   // o filtro só recorta o trajeto; falhas, métricas e tentativas continuam todas na tela
@@ -102,6 +106,7 @@ export function DetalheExecucao() {
               eixoLongo={execucao.eixo_longo}
               trajeto={passosSelecionada}
               posicaoAtual={selecionada.falha ? { x: selecionada.falha.celula_x, y: selecionada.falha.celula_y } : null}
+              rumo={selecionada.attempt_index === ultima?.attempt_index ? execucao.leituras.at(-1)?.rumo : null}
               falhas={falhasDasTentativas(execucao.tentativas)}
               soRetomada={selecionada.attempt_index > 1}
               inicioRetomada={selecionada.attempt_index > 1 ? inicioDaTentativa(passosSelecionada, execucao.tentativas, selecionada.attempt_index) : null}
@@ -113,7 +118,8 @@ export function DetalheExecucao() {
               altura={altura}
               eixoLongo={execucao.eixo_longo}
               trajeto={execucao.trajeto}
-              posicaoAtual={execucao.celula_atual}
+              posicaoAtual={posicaoAtual}
+              rumo={execucao.leituras.at(-1)?.rumo}
               falhas={falhasDasTentativas(execucao.tentativas)}
               roboFalhou={Boolean(execucao.tentativas.at(-1)?.falha)}
             />
