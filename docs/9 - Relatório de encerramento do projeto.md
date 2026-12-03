@@ -65,6 +65,23 @@ A escolha dos componentes foi decisiva para o resultado. Os sensores de distânc
 
 A única ressalva foi o posicionamento dos sensores, que ficaram um pouco tortos no chassi. Isso exigiu mais calibração no software para compensar as leituras, mas não afetou o resultado: o robô resolveu todos os labirintos na primeira tentativa.
 
+### Lições aprendidas
+
+- **Os sensores de distância foram a melhor escolha do projeto, e faltou um atrás.** Os três sensores *time-of-flight* (frente, esquerda e direita) deram leituras em milímetros boas o bastante para mapear as paredes, manter o robô no meio do corredor e corrigir a direção. A falta apareceu na saída dos becos, que o robô faz de ré: sem sensor na traseira, ele recua sem ver o que há atrás, e o ângulo da ré precisou ser estimado pelas paredes laterais. Nos ensaios de 27/11, o robô voltava do beco de 4° a 14° torto enquanto os encoders indicavam 2°.
+- **As rodas dependem muito do atrito do piso, e o piso de treino não era o da prova.** Num dos labirintos de treino, os encoders contaram uma célula inteira numa reta e o robô estava 76 mm antes: a roda patinou. No giro, o mesmo efeito fazia o robô virar menos do que o pedido (830° em dez giros de 90°, em vez de 900°). O encoder mede a roda, não o chão.
+- **A calibração no piso real pesou tanto quanto o código.** Dois números regulados em pista mudaram o resultado mais do que qualquer mudança de lógica. A distância entre rodas usada no cálculo do giro passou de 85,5 mm para 90,5 mm, e sem isso o robô não passava do primeiro beco nesse labirinto. O quanto o robô confia nos sensores laterais para corrigir a direção na reta (`MOV_RUMO_FUSAO`) desceu de 0,09 para 0,015: as retas com 40 pulsos ou mais de diferença entre as rodas caíram de 11 em 28 para 0 em 28, e o zigue-zague sumiu.
+- **O *flood fill* funcionou porque foi adaptado aos requisitos.** O algoritmo de base é o *flood fill*, com mudanças que saíram do que a equipe sabia sobre a prova. O objetivo é sempre o canto oposto ao da largada, e o tamanho do labirinto vem do DIP switch; como o robô não sabe para que lado o labirinto se estende, ele decide isso na primeira abertura lateral que encontra. Cada parede é registrada por votos de várias leituras, de modo que uma leitura errada não fecha um caminho. A navegação nunca manda o robô contra uma parede que o sensor está vendo, mesmo que o mapa diga que ali está livre. O mapa fica na memória não volátil.
+- **Num corredor apertado, a manobra simples é a que funciona.** O giro de 180° dentro do corredor tinha cerca de 3 mm de folga de cada lado e raspava; sair do beco de ré resolveu. As curvas em arco travaram em 11 de 47 tentativas em 26/11; girar no lugar, perto do centro da célula, não depende de onde a curva começa.
+- **Registrar cada decisão e cada movimento foi o que permitiu regular o robô.** O firmware manda pelo Bluetooth uma linha por decisão e uma por movimento, e a ponte guarda tudo em arquivo. Cada ajuste foi decidido comparando esses registros entre corridas no mesmo labirinto, e não pelo simulador: a pista decide.
+
+Nas três corridas da apresentação, segundo o registro da ponte (`ponte-20261202-140319.log`), todos os movimentos terminaram normalmente, sem nenhuma nova tentativa e sem movimento encerrado por tempo:
+
+| **Corrida** | **Labirinto (DIP)** | **Largada** | **Tempo** | **Células percorridas** | **Bateria** |
+|:------:|:------:|:------:|:------:|:------:|:------:|
+| 1 | 4x4 | 16:09:45 | 41 s | 12 | 7,95 V |
+| 2 | 4x4 | 16:22:29 | 38 s | 12 | 7,94 V |
+| 3 | 8x4 | 17:07:16 | 56 s | 20 | 7,90 V |
+
 ### Planejado x realizado
 
 | **Item** | **Planejado** | **Realizado** |
@@ -104,11 +121,22 @@ A única ressalva foi o posicionamento dos sensores, que ficaram um pouco tortos
 
 - **Projetar no CAD suportes fixos para os sensores e a bateria.** Os sensores ficaram um pouco tortos, o que exigiu mais calibração, e a bateria solta encostava na roda esquerda e invalidou testes de avanço (5.28 a 5.34).
 
+- **Colocar os sensores mais para dentro da estrutura e alinhados.** Sensores salientes batem na parede nas curvas, e cada grau de desalinhamento vira correção no software.
+- **Avaliar outras rodas.** As rodas usadas patinaram num dos pisos de treino. Vale testar pneus de borracha mais macia ou mais largos antes de fechar a estrutura.
+- **Prever um sensor de distância na traseira.** A saída de beco de ré ficaria medida, e não estimada.
+- **Facilitar a troca da bateria.** Trocar a bateria exigia mexer no robô, o que toma tempo entre as tentativas e pode tirar peças do lugar. Um suporte com encaixe rápido resolve.
+
 **Calibração e testes**
 
 - **Medir as constantes físicas reais assim que o robô andar.** Os pulsos por volta do encoder eram 840 no papel e 640 na prática, e vários testes tiveram de ser refeitos com o valor novo.
 - **Testar a comunicação sem fio cedo, no notebook da apresentação.** O Bluetooth caía a mais de cerca de 3 m, e o ModemManager do Linux tomava as primeiras mensagens de cada conexão; os dois problemas só apareceram na integração.
 - **Registrar as evidências no momento do teste.** Log, foto ou vídeo. Alguns resultados, como o LED por estado, foram conferidos só a olho e ficaram sem registro.
+
+- **Calibrar no piso e no labirinto da prova, com um procedimento curto.** O ensaio de dez giros de 90° leva cerca de três minutos e dá a correção do giro para aquele piso. Limpar as rodas e o piso antes de correr.
+
+**Para a disciplina**
+
+- **Informar com antecedência o material dos labirintos.** Saber de que são feitos o piso e as paredes (tipo de madeira, acabamento e espessura) permite montar uma pista de treino parecida. A diferença de atrito entre a pista da equipe e a da prova foi a maior fonte de retrabalho na calibração.
 
 **Processo**
 - **Manter a simulação do firmware desde o início.** A camada de abstração do hardware com uma versão simulada deixou a navegação, o controle e a telemetria prontos e testados antes de o robô existir.
@@ -116,7 +144,13 @@ A única ressalva foi o posicionamento dos sensores, que ficaram um pouco tortos
 
 ### Questões em aberto
 
-Não ficaram questões em aberto: o robô cumpriu todos os objetivos e critérios de aceite do projeto, e as melhorias possíveis para uma próxima versão, ou turmas futuras estão nas recomendações acima.
+O robô cumpriu os objetivos e os critérios de aceite do projeto. Ficaram em aberto pontos que não impediram o resultado e que valem para uma próxima versão:
+
+- **Velocidade na telemetria.** O firmware usado na apresentação envia a velocidade sempre como zero. A correção está pronta no repositório, mas não foi gravada no robô, para não mexer no que já estava validado em pista.
+- **Curva em arco para a direita.** Termina a cerca de 20 mm da parede direita, enquanto a da esquerda termina centrada. A hipótese é a roda esquerda ser mais fraca; o teste de bancada não confirmou nem descartou.
+- **Mapa entre as tentativas.** Depois de uma falha, o robô não aproveita as paredes já vistas partindo de novo da largada: ou retoma da célula onde parou, ou apaga o mapa. Como nenhum desafio precisou da segunda tentativa, isso não chegou a pesar.
+- **Largada depois de uma falha.** O comando de largada não diz se é uma execução nova ou uma retomada; é preciso um toque no botão BOOT antes de uma execução nova, ou a tela mostra o trajeto deslocado.
+- **Detecção de robô preso.** Hoje é só por tempo: o robô força por até 3 s antes de desistir do movimento.
 
 ## Conclusões
 
