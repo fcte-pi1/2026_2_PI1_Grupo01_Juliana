@@ -41,7 +41,7 @@ O projeto seguiu cinco blocos: projeto conceitual de cada frente (documentos 4.1
 
 ### Resultado
 
-O Ratatouille resolveu os três labirintos da disciplina na primeira tentativa em cada um. Nos labirintos 4x4 e 8x4, o tempo médio foi de cerca de 40 segundos; no 12x4, o maior, de cerca de 1 minuto. Os tempos ficaram muito abaixo do limite de 10 minutos, e nenhum desafio precisou da segunda ou da terceira tentativa.
+O Ratatouille resolveu os três labirintos montados na apresentação, dois 4x4 com desenhos diferentes e um 8x4, na primeira tentativa em cada um. Nos dois 4x4, o tempo foi de 41,4 s e 39,0 s; no 8x4, o maior, de 57,1 s. Os tempos ficaram muito abaixo do limite de 10 minutos, e nenhum desafio precisou da segunda ou da terceira tentativa.
 
 ## Discussão de resultados
 
@@ -74,19 +74,13 @@ A única ressalva foi o posicionamento dos sensores, que ficaram um pouco tortos
 - **Num corredor apertado, a manobra simples é a que funciona.** O giro de 180° dentro do corredor tinha cerca de 3 mm de folga de cada lado e raspava; sair do beco de ré resolveu. As curvas em arco travaram em 11 de 47 tentativas em 26/11; girar no lugar, perto do centro da célula, não depende de onde a curva começa.
 - **Registrar cada decisão e cada movimento foi o que permitiu regular o robô.** O firmware manda pelo Bluetooth uma linha por decisão e uma por movimento, e a ponte guarda tudo em arquivo. Cada ajuste foi decidido comparando esses registros entre corridas no mesmo labirinto, e não pelo simulador: a pista decide.
 
-Nas três corridas da apresentação, segundo o registro da ponte (`ponte-20261202-140319.log`), todos os movimentos terminaram normalmente, sem nenhuma nova tentativa e sem movimento encerrado por tempo:
-
-| **Corrida** | **Labirinto (DIP)** | **Largada** | **Tempo** | **Células percorridas** | **Bateria** |
-|:------:|:------:|:------:|:------:|:------:|:------:|
-| 1 | 4x4 | 16:09:45 | 41 s | 12 | 7,95 V |
-| 2 | 4x4 | 16:22:29 | 38 s | 12 | 7,94 V |
-| 3 | 8x4 | 17:07:16 | 56 s | 20 | 7,90 V |
+Nas três corridas da apresentação, o registro da ponte mostra que todos os movimentos terminaram normalmente, sem nenhuma nova tentativa de movimento e sem movimento encerrado por tempo. Os dados de cada corrida estão em [Registros](#registros).
 
 ### Planejado x realizado
 
 | **Item** | **Planejado** | **Realizado** |
 |:------:|-----------------|---------------|
-| Objetivos | Um micromouse autônomo que parte de um canto e chega à área de objetivo no canto oposto nos labirintos 4x4, 8x4 e 12x4, dentro de 10 minutos e em até 3 tentativas, com a telemetria de cada corrida gravada em banco de dados e exibida no sistema web (TAP). | Atingido. O robô resolveu os três labirintos na primeira tentativa, com tempo médio de cerca de 40 s no 4x4 e no 8x4 e de cerca de 1 min no 12x4. O sistema web recebe a telemetria pelo Bluetooth, grava as execuções e tentativas no PostgreSQL e mostra a corrida ao vivo e o histórico. |
+| Objetivos | Um micromouse autônomo que parte de um canto e chega à área de objetivo no canto oposto nos labirintos 4x4, 8x4 e 12x4, dentro de 10 minutos e em até 3 tentativas, com a telemetria de cada corrida gravada em banco de dados e exibida no sistema web (TAP). | Atingido. O robô resolveu os três labirintos na primeira tentativa, dois 4x4 e um 8x4, em 41,4 s, 39,0 s e 57,1 s. O 12x4 não foi montado na apresentação. O sistema web recebe a telemetria pelo Bluetooth, grava as execuções e tentativas no PostgreSQL e mostra a corrida ao vivo e o histórico. |
 | Prazos | Projeto de 02/09/2026 a 12/12/2026 (TAP), com as entregas nos marcos da disciplina (tabela abaixo). | Todas as entregas foram enviadas no Moodle na data prevista, e o produto foi apresentado em 02/12/2026. |
 | Orçamento | R$ 1.186,04 no TAP, com a arquitetura inicial (motores de passo e sensores infravermelhos). Depois da troca de arquitetura, o orçamento revisado ficou em R$ 1.277,58: Energia R$ 308,32, Eletrônica R$ 529,26, Estrutura R$ 440,00 e Software R$ 0,00. | R$ 1.308,16, R$ 30,58 (2,4%) acima do orçamento revisado. A diferença veio de três compras que não estavam previstas: um carregador da bateria novo, porque o primeiro chegou com defeito, uma ESP32 e um sensor, os dois queimados durante os testes. |
 | Escopo | Estrutura de até 16,5 cm, placa eletrônica própria com microcontrolador, sensores e acionamento, sistema de energia embarcado, firmware 100% autônomo (mapeamento, detecção de paredes, localização e navegação), sistema web de telemetria em tempo real e banco de dados com o histórico das execuções (TAP). | Todos os itens do escopo do produto foram entregues. A principal mudança foi a arquitetura do robô: os motores de passo e os sensores infravermelhos do TAP deram lugar a motores N20 com encoder, ponte H TB6612FNG e sensores *time-of-flight* VL53L0X, e o módulo Bluetooth externo foi substituído pelo Bluetooth da própria ESP32. O sistema também ganhou comandos da web para o robô (pedir o *health-check*, largar e interromper), com a largada liberada só depois do *health-check* aprovado. |
@@ -154,7 +148,7 @@ O robô cumpriu os objetivos e os critérios de aceite do projeto. Ficaram em ab
 
 ## Conclusões
 
-O Ratatouille atingiu o objetivo do projeto: resolveu os labirintos 4x4, 8x4 e 12x4 na primeira tentativa, em cerca de 40 s nos dois primeiros e cerca de 1 min no maior, muito abaixo do limite de 10 minutos, e foi entregue junto com o sistema web de telemetria. Todas as entregas da disciplina foram feitas no prazo, e o custo final, de R$ 1.308,16, ficou só 2,4% acima do orçamento revisado, mesmo com a reposição de um carregador, uma ESP32 e um sensor.
+O Ratatouille atingiu o objetivo do projeto: resolveu os três labirintos da apresentação (dois 4x4 e um 8x4) na primeira tentativa, em cerca de 40 s nos dois 4x4 e em 57 s no 8x4, muito abaixo do limite de 10 minutos, e foi entregue junto com o sistema web de telemetria. Todas as entregas da disciplina foram feitas no prazo, e o custo final, de R$ 1.308,16, ficou só 2,4% acima do orçamento revisado, mesmo com a reposição de um carregador, uma ESP32 e um sensor.
 
 O resultado veio do empenho da equipe, que trabalhou em sintonia entre as frentes e aprendeu o que faltava, como soldar e dimensionar a energia, e de escolhas acertadas de componentes: sensores *time-of-flight*, motores N20 com encoder e um robô compacto. As dificuldades estiveram, em sua maioria, fora do controle da equipe, como atrasos na entrega de material e componentes com defeito, e foram contornadas a tempo. As recomendações acima ficam como ponto de partida para quem continuar o projeto ou fizer um *micromouse* nas próximas turmas.
 
@@ -164,16 +158,38 @@ O resultado veio do empenho da equipe, que trabalhou em sintonia entre as frente
 
 | **Labirinto** | **Tentativa** | **Tempo** | **Vídeo** |
 |:------:|:------:|:------:|---------|
-| 4x4 | 1ª | cerca de 40 s | [![Corrida no 4x4](https://img.youtube.com/vi/gLTD1KODq2E/mqdefault.jpg)](https://youtube.com/shorts/gLTD1KODq2E) |
-| 4x4 - 2 | 1ª | cerca de 40 s | [![Corrida no 4x4 - 2](https://img.youtube.com/vi/SJnGB9xtmYA/mqdefault.jpg)](https://youtube.com/shorts/SJnGB9xtmYA) |
-| 12x4 | 1ª | cerca de 1 min | [![Corrida no 12x4](https://img.youtube.com/vi/VER0fbli-y0/mqdefault.jpg)](https://youtube.com/shorts/VER0fbli-y0) |
+| 4x4 | 1ª | 41,4 s | [![Corrida no 4x4](https://img.youtube.com/vi/gLTD1KODq2E/mqdefault.jpg)](https://youtube.com/shorts/gLTD1KODq2E) |
+| 4x4 - 2 | 1ª | 39,0 s | [![Corrida no 4x4 - 2](https://img.youtube.com/vi/SJnGB9xtmYA/mqdefault.jpg)](https://youtube.com/shorts/SJnGB9xtmYA) |
+| 8x4 | 1ª | 57,1 s | [![Corrida no 8x4](https://img.youtube.com/vi/VER0fbli-y0/mqdefault.jpg)](https://youtube.com/shorts/VER0fbli-y0) |
+
+**Histórico de cada corrida no sistema web**
+
+Telas do detalhe de cada execução no sistema de telemetria, com o trajeto que o robô mandou pelo Bluetooth, o tempo, o consumo e o *health-check* feito antes da largada. O registro da ponte é o arquivo com tudo o que o robô enviou durante a corrida, linha por linha.
+
+| **Corrida** | **Execução** | **Labirinto** | **Largada (02/12)** | **Tempo** | **Células percorridas** | **Bateria na largada** | **Registro da ponte** |
+|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
+| 1 | #0101 | 4x4 | 16:09:45 | 41,4 s | 12 | 7,95 V | [arquivo](evidencias/encerramento/corrida-1-4x4-ponte.txt) |
+| 2 | #0102 | 4x4 | 16:22:29 | 39,0 s | 12 | 7,94 V | [arquivo](evidencias/encerramento/corrida-2-4x4-ponte.txt) |
+| 3 | #0103 | 8x4 | 17:07:16 | 57,1 s | 20 | 7,90 V | [arquivo](evidencias/encerramento/corrida-3-8x4-ponte.txt) |
+
+![Execução 101, labirinto 4x4](figs/encerramento/corrida-1-4x4.png)
+
+<font size="3"><p style="text-align: center">Figura 1: Corrida 1, labirinto 4x4, execução #0101 </p></font>
+
+![Execução 102, labirinto 4x4](figs/encerramento/corrida-2-4x4.png)
+
+<font size="3"><p style="text-align: center">Figura 2: Corrida 2, labirinto 4x4, execução #0102 </p></font>
+
+![Execução 103, labirinto 8x4](figs/encerramento/corrida-3-8x4.png)
+
+<font size="3"><p style="text-align: center">Figura 3: Corrida 3, labirinto 8x4, execução #0103 </p></font>
 
 **Fotos**
 
 ![Ratatouille](figs/encerramento/foto-carrinho.jpeg)
 
-<font size="3"><p style="text-align: center">Figura 1: Ratatouille </p></font>
+<font size="3"><p style="text-align: center">Figura 4: Ratatouille </p></font>
 
 ![Foto do grupo](figs/encerramento/foto-grupo.jpeg)
 
-<font size="3"><p style="text-align: center">Figura 2: Grupo 01 - Juliana - 2026.2 </p></font>
+<font size="3"><p style="text-align: center">Figura 5: Grupo 01 - Juliana - 2026.2 </p></font>
