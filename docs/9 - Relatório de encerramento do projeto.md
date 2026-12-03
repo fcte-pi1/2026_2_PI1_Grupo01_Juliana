@@ -131,7 +131,7 @@ O resultado veio do empenho da equipe, que trabalhou em sintonia entre as frente
 | **Labirinto** | **Tentativa** | **Tempo** | **Vídeo** |
 |:------:|:------:|:------:|---------|
 | 4x4 | 1ª | cerca de 40 s | [![Corrida no 4x4](https://img.youtube.com/vi/gLTD1KODq2E/mqdefault.jpg)](https://youtube.com/shorts/gLTD1KODq2E) |
-| 8x4 | 1ª | cerca de 40 s | [![Corrida no 8x4](https://img.youtube.com/vi/SJnGB9xtmYA/mqdefault.jpg)](https://youtube.com/shorts/SJnGB9xtmYA) |
+| 4x4 - 2 | 1ª | cerca de 40 s | [![Corrida no 4x4 - 2](https://img.youtube.com/vi/SJnGB9xtmYA/mqdefault.jpg)](https://youtube.com/shorts/SJnGB9xtmYA) |
 | 12x4 | 1ª | cerca de 1 min | [![Corrida no 12x4](https://img.youtube.com/vi/VER0fbli-y0/mqdefault.jpg)](https://youtube.com/shorts/VER0fbli-y0) |
 
 **Fotos**
