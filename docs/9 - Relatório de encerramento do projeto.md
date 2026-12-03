@@ -164,13 +164,13 @@ O resultado veio do empenho da equipe, que trabalhou em sintonia entre as frente
 
 **Histórico de cada corrida no sistema web**
 
-Telas do detalhe de cada execução no sistema de telemetria, com o trajeto que o robô mandou pelo Bluetooth, o tempo, o consumo e o *health-check* feito antes da largada. O registro da ponte é o arquivo com tudo o que o robô enviou durante a corrida, linha por linha.
+Telas do detalhe de cada execução no sistema de telemetria, com o trajeto que o robô mandou pelo Bluetooth, o tempo, o consumo e o *health-check* feito antes da largada. O registro da ponte é o arquivo com tudo o que o robô enviou durante a corrida, linha por linha. As três corridas foram em 02/12/2026; "células" é o número de células percorridas, e "bateria" é a tensão na largada.
 
-| **Corrida** | **Execução** | **Labirinto** | **Largada (02/12)** | **Tempo** | **Células percorridas** | **Bateria na largada** | **Registro da ponte** |
-|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
-| 1 | #0101 | 4x4 | 16:09:45 | 41,4 s | 12 | 7,95 V | [arquivo](evidencias/encerramento/corrida-1-4x4-ponte.txt) |
-| 2 | #0102 | 4x4 | 16:22:29 | 39,0 s | 12 | 7,94 V | [arquivo](evidencias/encerramento/corrida-2-4x4-ponte.txt) |
-| 3 | #0103 | 8x4 | 17:07:16 | 57,1 s | 20 | 7,90 V | [arquivo](evidencias/encerramento/corrida-3-8x4-ponte.txt) |
+| **Execução** | **Labirinto** | **Largada** | **Tempo** | **Células** | **Bateria** | **Registro** |
+|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
+| #0101 | 4x4 | 16:09:45 | 41,4 s | 12 | 7,95 V | [arquivo](evidencias/encerramento/corrida-1-4x4-ponte.txt) |
+| #0102 | 4x4 | 16:22:29 | 39,0 s | 12 | 7,94 V | [arquivo](evidencias/encerramento/corrida-2-4x4-ponte.txt) |
+| #0103 | 8x4 | 17:07:16 | 57,1 s | 20 | 7,90 V | [arquivo](evidencias/encerramento/corrida-3-8x4-ponte.txt) |
 
 ![Execução 101, labirinto 4x4](figs/encerramento/corrida-1-4x4.png)
 
