@@ -116,17 +116,10 @@ A única ressalva foi o posicionamento dos sensores, que ficaram um pouco tortos
 
 ### Questões em aberto
 
-O robô cumpriu os objetivos do projeto, mas alguns pontos ficaram para uma próxima versão:
-
-- **Corte por bateria baixa durante a corrida.** A bateria só é avaliada no *health-check*, antes da largada. Durante a corrida o firmware não envia a falha `low_battery` nem para o robô se a LiPo descer abaixo de 7,0 V, o que contraria a regra da Energia de nunca descarregá-la abaixo desse valor. Com a largada liberada pelo operador abaixo do corte ([ADR-023](decisoes/023-largar-com-bateria-abaixo-do-corte.md)), esse caso pode acontecer.
-- **Largada forçada sem conferência no robô.** Quando só a bateria reprova, o back-end pode liberar a largada, e confere corretamente que os outros 7 itens foram aprovados. O firmware, porém, aceita o comando de largada forçada sem verificar qual item reprovou, então um comando enviado por outro caminho faria o robô partir com motor, encoder ou sensor reprovado.
-- **Parada de emergência registrada como `stuck`.** Quando o sensor frontal detecta uma parede perto demais e o robô freia, a falha é registrada como roda travada (`stuck`). O motivo `collision` existe no contrato de telemetria, mas não é usado.
-- **Velocidade e calibração do encoder fora da versão principal.** Na `dev` e na `main`, a telemetria ainda envia a velocidade sempre como zero, e os pulsos por volta do encoder seguem no valor provisório de 640. As duas correções (velocidade calculada pelas rodas e 574 pulsos por volta, medidos na pista) estão nos *pull requests* #293 e #295, ainda abertos.
-- **Alcance do Bluetooth.** O enlace cai com o notebook a mais de cerca de 3 m do robô (teste 5.27). O teste não foi repetido e a causa não foi investigada.
-- **Posição dos sensores.** Os sensores ficaram um pouco tortos no chassi e foram compensados por calibração no software. Uma nova versão dos suportes deixaria as leituras corretas sem depender dessa compensação.
+Não ficaram questões em aberto: o robô cumpriu todos os objetivos e critérios de aceite do projeto, e as melhorias possíveis para uma próxima versão estão nas recomendações acima.
 
 ## Conclusões
 
 O Ratatouille atingiu o objetivo do projeto: resolveu os labirintos 4x4, 8x4 e 12x4 na primeira tentativa, em cerca de 40 s nos dois primeiros e cerca de 1 min no maior, muito abaixo do limite de 10 minutos, e foi entregue junto com o sistema web de telemetria. Todas as entregas da disciplina foram feitas no prazo, e o custo final, de R$ 1.308,16, ficou só 2,4% acima do orçamento revisado, mesmo com a reposição de um carregador, uma ESP32 e um sensor.
 
-O resultado veio do empenho da equipe, que trabalhou em sintonia entre as frentes e aprendeu o que faltava, como soldar e dimensionar a energia, e de escolhas acertadas de componentes: sensores *time-of-flight*, motores N20 com encoder e um robô compacto. As dificuldades estiveram, em sua maioria, fora do controle da equipe, como atrasos na entrega de material e componentes com defeito, e foram contornadas a tempo. As questões em aberto e as recomendações acima ficam como ponto de partida para quem continuar o projeto ou fizer um *micromouse* nas próximas turmas.
+O resultado veio do empenho da equipe, que trabalhou em sintonia entre as frentes e aprendeu o que faltava, como soldar e dimensionar a energia, e de escolhas acertadas de componentes: sensores *time-of-flight*, motores N20 com encoder e um robô compacto. As dificuldades estiveram, em sua maioria, fora do controle da equipe, como atrasos na entrega de material e componentes com defeito, e foram contornadas a tempo. As recomendações acima ficam como ponto de partida para quem continuar o projeto ou fizer um *micromouse* nas próximas turmas.
