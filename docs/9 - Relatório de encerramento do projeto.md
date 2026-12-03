@@ -43,27 +43,6 @@ O projeto seguiu cinco blocos: projeto conceitual de cada frente (documentos 4.1
 
 O Ratatouille resolveu os três labirintos da disciplina na primeira tentativa em cada um. Nos labirintos 4x4 e 8x4, o tempo médio foi de cerca de 40 segundos; no 12x4, o maior, de cerca de 1 minuto. Os tempos ficaram muito abaixo do limite de 10 minutos, e nenhum desafio precisou da segunda ou da terceira tentativa.
 
-### Registros
-
-**Vídeos das corridas**
-
-| **Labirinto** | **Tentativa** | **Tempo** | **Vídeo** |
-|:------:|:------:|:------:|---------|
-| 4x4 | 1ª | cerca de 40 s | <!-- link do YouTube --> |
-| 8x4 | 1ª | cerca de 40 s | <!-- link do YouTube --> |
-| 12x4 | 1ª | cerca de 1 min | <!-- link do YouTube --> |
-
-**Fotos**
-
-<!--
-Coloque as fotos em docs/figs/encerramento/ e uma linha por foto, com a legenda no padrão dos outros documentos:
-
-![Ratatouille no labirinto 4x4](figs/encerramento/foto-4x4.jpg)
-
-<font size="3"><p style="text-align: center">Figura 1: Ratatouille no labirinto 4x4</p></font>
--->
-
-
 ## Discussão de resultados
 
 ### A equipe
@@ -144,3 +123,23 @@ Não ficaram questões em aberto: o robô cumpriu todos os objetivos e critério
 O Ratatouille atingiu o objetivo do projeto: resolveu os labirintos 4x4, 8x4 e 12x4 na primeira tentativa, em cerca de 40 s nos dois primeiros e cerca de 1 min no maior, muito abaixo do limite de 10 minutos, e foi entregue junto com o sistema web de telemetria. Todas as entregas da disciplina foram feitas no prazo, e o custo final, de R$ 1.308,16, ficou só 2,4% acima do orçamento revisado, mesmo com a reposição de um carregador, uma ESP32 e um sensor.
 
 O resultado veio do empenho da equipe, que trabalhou em sintonia entre as frentes e aprendeu o que faltava, como soldar e dimensionar a energia, e de escolhas acertadas de componentes: sensores *time-of-flight*, motores N20 com encoder e um robô compacto. As dificuldades estiveram, em sua maioria, fora do controle da equipe, como atrasos na entrega de material e componentes com defeito, e foram contornadas a tempo. As recomendações acima ficam como ponto de partida para quem continuar o projeto ou fizer um *micromouse* nas próximas turmas.
+
+### Registros
+
+**Vídeos das corridas**
+
+| **Labirinto** | **Tentativa** | **Tempo** | **Vídeo** |
+|:------:|:------:|:------:|---------|
+| 4x4 | 1ª | cerca de 40 s | [![Corrida no 4x4](https://img.youtube.com/vi/gLTD1KODq2E/mqdefault.jpg)](https://youtube.com/shorts/gLTD1KODq2E) |
+| 8x4 | 1ª | cerca de 40 s | [![Corrida no 8x4](https://img.youtube.com/vi/SJnGB9xtmYA/mqdefault.jpg)](https://youtube.com/shorts/SJnGB9xtmYA) |
+| 12x4 | 1ª | cerca de 1 min | [![Corrida no 12x4](https://img.youtube.com/vi/VER0fbli-y0/mqdefault.jpg)](https://youtube.com/shorts/VER0fbli-y0) |
+
+**Fotos**
+
+![Ratatouille](figs/encerramento/foto-carrinho.jpeg)
+
+<font size="3"><p style="text-align: center">Figura 1: Ratatouille </p></font>
+
+![Foto do grupo](figs/encerramento/foto-grupo.jpeg)
+
+<font size="3"><p style="text-align: center">Figura 2: Grupo 01 - Juliana - 2026.2 </p></font>
