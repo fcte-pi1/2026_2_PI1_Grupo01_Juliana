@@ -43,6 +43,27 @@ O projeto seguiu cinco blocos: projeto conceitual de cada frente (documentos 4.1
 
 O Ratatouille resolveu os três labirintos da disciplina na primeira tentativa em cada um. Nos labirintos 4x4 e 8x4, o tempo médio foi de cerca de 40 segundos; no 12x4, o maior, de cerca de 1 minuto. Os tempos ficaram muito abaixo do limite de 10 minutos, e nenhum desafio precisou da segunda ou da terceira tentativa.
 
+### Registros
+
+**Vídeos das corridas**
+
+| **Labirinto** | **Tentativa** | **Tempo** | **Vídeo** |
+|:------:|:------:|:------:|---------|
+| 4x4 | 1ª | cerca de 40 s | <!-- link do YouTube --> |
+| 8x4 | 1ª | cerca de 40 s | <!-- link do YouTube --> |
+| 12x4 | 1ª | cerca de 1 min | <!-- link do YouTube --> |
+
+**Fotos**
+
+<!--
+Coloque as fotos em docs/figs/encerramento/ e uma linha por foto, com a legenda no padrão dos outros documentos:
+
+![Ratatouille no labirinto 4x4](figs/encerramento/foto-4x4.jpg)
+
+<font size="3"><p style="text-align: center">Figura 1: Ratatouille no labirinto 4x4</p></font>
+-->
+
+
 ## Discussão de resultados
 
 ### A equipe
@@ -116,7 +137,7 @@ A única ressalva foi o posicionamento dos sensores, que ficaram um pouco tortos
 
 ### Questões em aberto
 
-Não ficaram questões em aberto: o robô cumpriu todos os objetivos e critérios de aceite do projeto, e as melhorias possíveis para uma próxima versão estão nas recomendações acima.
+Não ficaram questões em aberto: o robô cumpriu todos os objetivos e critérios de aceite do projeto, e as melhorias possíveis para uma próxima versão, ou turmas futuras estão nas recomendações acima.
 
 ## Conclusões
 
