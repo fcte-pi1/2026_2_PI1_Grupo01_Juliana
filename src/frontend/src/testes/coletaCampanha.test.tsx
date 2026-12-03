@@ -38,14 +38,13 @@ describe('CartaoCampanha', () => {
     expect(within(cartao).getByText('sem rótulo')).toBeInTheDocument()
   })
 
-  it('oferece o CSV e o JSON, com o filtro de labirinto no endereço', () => {
+  it('oferece só o JSON, com o filtro de labirinto no endereço', () => {
     render(<CartaoCampanha campanha={campanha} labirinto="4x4" />)
 
-    const csv = screen.getByRole('link', { name: 'Baixar CSV' })
     const json = screen.getByRole('link', { name: 'Baixar JSON' })
-    expect(csv.getAttribute('href')).toContain('/execucoes/exportar?formato=csv&tipo_labirinto=4x4')
     expect(json.getAttribute('href')).toContain('/execucoes/exportar?formato=json&tipo_labirinto=4x4')
-    expect(csv).toHaveAttribute('download', 'execucoes.csv')
+    expect(json).toHaveAttribute('download', 'execucoes.json')
+    expect(screen.queryByRole('link', { name: 'Baixar CSV' })).not.toBeInTheDocument()
   })
 
   it('sem taxa nem tempos mostra um traço, e não zero', () => {
@@ -180,7 +179,7 @@ describe('Filtro por configuração de paredes', () => {
       expect(pedidos.some((p) => p.startsWith('campanha') && p.includes('configuracao=paredes%20A'))).toBe(true)
       expect(pedidos.some((p) => p.startsWith('lista') && p.includes('configuracao=paredes%20A'))).toBe(true)
     })
-    expect(screen.getByRole('link', { name: 'Baixar CSV' }).getAttribute('href')).toContain('configuracao=paredes%20A')
+    expect(screen.getByRole('link', { name: 'Baixar JSON' }).getAttribute('href')).toContain('configuracao=paredes%20A')
     expect(screen.getByRole('button', { name: 'paredes A' })).toHaveAttribute('aria-pressed', 'true')
     // as outras configurações continuam na lista: o filtro escolhido não apaga as opções
     expect(screen.getByRole('button', { name: 'Todas' })).toBeInTheDocument()

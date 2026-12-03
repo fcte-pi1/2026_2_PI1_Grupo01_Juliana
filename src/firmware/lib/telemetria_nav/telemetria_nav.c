@@ -22,6 +22,20 @@ contrato_rumo_t telemetria_rumo_do_nav(nav_direcao_t direcao)
     }
 }
 
+#define VEL_MAX_CONTRATO_MM_S 2000.0f
+
+uint16_t telemetria_vel_das_rodas(float esq_mm_s, float dir_mm_s)
+{
+    float centro = (esq_mm_s + dir_mm_s) / 2.0f;
+    if (centro < 0.0f) {
+        centro = -centro;
+    }
+    if (centro > VEL_MAX_CONTRATO_MM_S) {
+        centro = VEL_MAX_CONTRATO_MM_S;
+    }
+    return (uint16_t)(centro + 0.5f);
+}
+
 uint8_t telemetria_paredes_do_nav(nav_direcao_t direcao, nav_lado_t lado, nav_leitura_t leitura)
 {
     if (lado == NAV_LADO_ESQUERDA) {

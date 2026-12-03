@@ -22,6 +22,9 @@ interface PainelEncerradaProps {
 export function PainelEncerrada({ execucao, tentativa, labirinto, agora, aoRetomar, enviando = false }: PainelEncerradaProps) {
   const { falha } = tentativa
   const retomavel = podeRetomar(execucao)
+  const posicaoFinal = falha
+    ? { x: falha.celula_x, y: falha.celula_y }
+    : execucao.celula_atual ?? execucao.leituras.at(-1) ?? null
 
   return (
     <div className="painel-tempo-real painel-tempo-real--encerrada pagina-duas-colunas">
@@ -42,8 +45,10 @@ export function PainelEncerrada({ execucao, tentativa, labirinto, agora, aoRetom
               eixoLongo={execucao.eixo_longo}
               trajeto={execucao.trajeto}
               celulaAtual={execucao.celula_atual ?? execucao.leituras.at(-1) ?? execucao.trajeto.at(-1) ?? null}
-              posicaoAtual={execucao.celula_atual}
+              posicaoAtual={posicaoFinal}
+              rumo={execucao.leituras.at(-1)?.rumo}
               falhas={falhasDasTentativas(execucao.tentativas)}
+              roboFalhou={Boolean(falha)}
             />
           </section>
           {execucao.leituras.length > 0 && <TabelaLeituras leituras={execucao.leituras} largadaEm={tentativa.iniciada_em} />}

@@ -1,19 +1,21 @@
-import { memo, useMemo } from 'react'
-import type { Celula, PassoTrajeto } from '../../api/tipos'
+import { memo, useMemo, type CSSProperties } from 'react'
+import type { Celula, PassoTrajeto, Rumo } from '../../api/tipos'
 import { nomeCelula } from '../../utils/formatacao'
-import { celulasDeRetomada, deduzirEixo, dimensoes, dividirEmTrechos, eixoParaGrade, type EixoLongo, type FalhaNoMapa } from './trajeto'
+import { segundosDaUltimaCelula } from '../../utils/velocidadeMedia'
+import {
+  celulasDeRetomada, deduzirEixo, dimensoes, dividirEmTrechos, eixoParaGrade, paredesDasCelulas,
+  PAREDE_L, PAREDE_N, PAREDE_O, PAREDE_S, type EixoLongo, type FalhaNoMapa,
+} from './trajeto'
 import './labirinto.css'
-
-const PAREDE_N = 1
-const PAREDE_S = 2
-const PAREDE_L = 4
-const PAREDE_O = 8
 
 /** Lado da célula em unidades do viewBox. */
 const LADO = 100
 const FOLGA = 6
 const MARGEM = 20
 const MARGEM_EIXO = 36
+/** Limites da animação de um passo, em segundos; 1,5 s é uma célula a 120 mm/s (regulagem de pista). */
+const PASSO_MIN_S = 0.3
+const PASSO_MAX_S = 1.5
 
 interface VisualizacaoLabirintoProps {
   largura: number
@@ -29,6 +31,8 @@ interface VisualizacaoLabirintoProps {
   celulaAtual?: Celula | null
   /** Posição reconciliada pelo REST/SSE, inclusive uma falha após o último passo gravado. */
   posicaoAtual?: Celula | null
+  /** Direção informada pela telemetria, desenhada como seta no marcador. */
+  rumo?: Rumo | null
   /** Células de falha de cada tentativa, destacadas em vermelho (RF15). */
   falhas?: FalhaNoMapa[]
   /** Esconde eixos, rótulos e legenda (miniatura). */
@@ -49,6 +53,7 @@ export function VisualizacaoLabirinto({
   trajeto,
   celulaAtual,
   posicaoAtual,
+  rumo = null,
   falhas = [],
   compacto = false,
   soRetomada = false,
@@ -64,7 +69,9 @@ export function VisualizacaoLabirinto({
     for (const passo of trajeto) mapa.set(chave(passo), passo)
     return mapa
   }, [trajeto])
+  const paredes = useMemo(() => paredesDasCelulas(trajeto), [trajeto])
   const trechos = useMemo(() => dividirEmTrechos(trajeto), [trajeto])
+  const segmentosDeRe = useMemo(() => identificarSegmentosDeRe(trechos), [trechos])
   const retomadas = useMemo(() => celulasDeRetomada(trechos, falhas), [trechos, falhas])
 
   const margemEsq = compacto ? MARGEM : MARGEM + MARGEM_EIXO
@@ -86,9 +93,13 @@ export function VisualizacaoLabirinto({
   // cada falha fecha um trecho; sem retomada depois dela, o robô parou ali
   const roboFalhou = falhouInformado ?? (trechos.length > 0 && falhas.length >= trechos.length)
   const novo = trajeto.length >= 2 && !trajeto.at(-1)!.retomada ? trajeto.slice(-2) : null
+  // ao vivo, o marcador anda no ritmo da última célula do robô
+  const ritmo = compacto ? segundosDaUltimaCelula(trajeto) : null
+  const estilo = ritmo === null ? undefined
+    : { '--duracao-passo': `${Math.min(Math.max(ritmo, PASSO_MIN_S), PASSO_MAX_S)}s` } as CSSProperties
 
   return (
-    <figure className={`labirinto ${compacto ? 'labirinto--compacto' : ''}`}>
+    <figure className={`labirinto ${compacto ? 'labirinto--compacto' : ''}`} style={estilo}>
       <svg
         className="labirinto__svg"
         viewBox={`0 0 ${larguraSvg} ${alturaSvg}`}
@@ -103,24 +114,34 @@ export function VisualizacaoLabirinto({
           <CelulaDestaque key={d.chave} {...d} canto={canto} />
         ))}
 
-        {!compacto &&
-          Array.from(ultimoPasso.values(), (p) => {
+        {/* Paredes também ao vivo: cada uma aparece animada quando o sensor a identifica */}
+        {Array.from(ultimoPasso.values(), (p) => {
             const { x, y } = canto(p)
             return (
               <g key={chave(p)}>
                 <title>{`${nomeCelula(p)} · passo ${p.seq}`}</title>
-                <Paredes x={x} y={y} mascara={p.paredes_mask} />
+                <Paredes x={x} y={y} mascara={paredes.get(chave(p)) ?? p.paredes_mask} />
               </g>
             )
           })}
 
-        {trechos.map((trecho, i) => (
-          <polyline
-            key={i}
-            className={`labirinto__trajeto ${i > 0 || soRetomada ? 'labirinto__trajeto--retomada' : ''}`}
-            points={trecho.map((p) => `${centro(p).cx},${centro(p).cy}`).join(' ')}
-          />
-        ))}
+        {trechos.map((trecho, i) => {
+          const retomada = i > 0 || soRetomada
+          const classeTrecho = retomada ? 'labirinto__trecho--retomada' : ''
+          const classeTrajeto = `labirinto__trajeto ${retomada ? 'labirinto__trajeto--retomada' : ''}`
+          const pontos = trecho.map((p) => `${centro(p).cx},${centro(p).cy}`).join(' ')
+          // ao vivo, a linha cresce junto do marcador: pathLength conta em células e só a última é animada
+          const crescendo = ritmo !== null && i === trechos.length - 1
+          const celulas = trecho.length - 1
+          const medida = crescendo ? { pathLength: celulas, style: { strokeDasharray: celulas } } : {}
+          return (
+            <g key={crescendo ? `${i}-${trecho.at(-1)!.seq}` : i} className={`labirinto__trecho ${classeTrecho} ${crescendo ? 'labirinto__trecho--crescendo' : ''}`}>
+              <polyline className="labirinto__trajeto-contorno" points={pontos} {...medida} />
+              <polyline className="labirinto__trajeto-halo" points={pontos} {...medida} />
+              <polyline className={classeTrajeto} points={pontos} {...medida} />
+            </g>
+          )
+        })}
         {novo && (
           <line
             key={novo[1].seq}
@@ -131,29 +152,48 @@ export function VisualizacaoLabirinto({
             y2={centro(novo[1]).cy}
           />
         )}
+        {segmentosDeRe.map(({ chave: chaveSegmento, origem, destino }) => (
+          <line
+            key={chaveSegmento}
+            className="labirinto__trajeto-re"
+            x1={centro(origem).cx}
+            y1={centro(origem).cy}
+            x2={centro(destino).cx}
+            y2={centro(destino).cy}
+          >
+            <title>{`Trecho de ré: ${nomeCelula(origem)} até ${nomeCelula(destino)}`}</title>
+          </line>
+        ))}
         {!compacto &&
           trechos.map((trecho, i) =>
             trecho.map((p) => (
-              <circle key={`${i}-${p.seq}`} className="labirinto__no" {...centro(p)} r={7} />
+              <circle
+                key={`${i}-${p.seq}`}
+                className={`labirinto__no ${i > 0 || soRetomada ? 'labirinto__no--retomada' : ''}`}
+                {...centro(p)}
+                r={7}
+              />
             )),
           )}
 
         {!compacto && destaques.map((d) => <Rotulo key={d.chave} {...d} canto={canto} />)}
 
         {robo && (
-          <circle
+          <g
             className={`labirinto__robo ${roboFalhou ? 'labirinto__robo--falha' : ''}`}
-            r={compacto ? 22 : 16}
-            style={{ transform: `translate(${centro(robo).cx}px, ${centro(robo).cy}px)` }}
+            transform={`translate(${centro(robo).cx} ${centro(robo).cy}) rotate(${anguloDoRumo(rumo)})`}
           >
-            <title>{`Robô em ${nomeCelula(robo)}${roboFalhou ? ' · falhou' : ''}`}</title>
-          </circle>
+            <title>{`Robô em ${nomeCelula(robo)}${rumo ? ` · apontado para ${nomeRumo(rumo)}` : ''}${roboFalhou ? ' · falhou' : ''}`}</title>
+            <circle r={compacto ? 22 : 16} />
+            {rumo && <path className="labirinto__robo-seta" d="M 0 -13 L -5 -3 L 0 -5 L 5 -3 Z" />}
+          </g>
         )}
       </svg>
       {!compacto && (
         <figcaption className="labirinto__legenda">
           {!soRetomada && <span className="legenda legenda--trajeto">Tentativa 1</span>}
           <span className="legenda legenda--retomada">{inicioRetomada ? `Retomada em ${nomeCelula(inicioRetomada)}` : 'Retomada'}</span>
+          <span className="legenda legenda--re">Ré</span>
           <span className="legenda legenda--largada">Largada A1</span>
           <span className="legenda legenda--objetivo">Objetivo {nomeCelula(objetivo)}</span>
           <span className="legenda legenda--falha">Falha</span>
@@ -253,16 +293,65 @@ function Rotulo({ classe, celula, rotulo, canto }: Destaque & { canto: Canto }) 
 
 function Paredes({ x, y, mascara }: { x: number; y: number; mascara: number }) {
   const fim = LADO
+  // chave por lado: só a parede recém-identificada monta de novo e anima; as antigas ficam paradas.
+  // pathLength={1} deixa a animação de "desenhar" igual para qualquer tamanho de linha.
   return (
     <g className="labirinto__parede">
-      {mascara & PAREDE_N ? <line x1={x} y1={y} x2={x + fim} y2={y} /> : null}
-      {mascara & PAREDE_S ? <line x1={x} y1={y + fim} x2={x + fim} y2={y + fim} /> : null}
-      {mascara & PAREDE_L ? <line x1={x + fim} y1={y} x2={x + fim} y2={y + fim} /> : null}
-      {mascara & PAREDE_O ? <line x1={x} y1={y} x2={x} y2={y + fim} /> : null}
+      {mascara & PAREDE_N ? <line key="n" pathLength={1} x1={x} y1={y} x2={x + fim} y2={y} /> : null}
+      {mascara & PAREDE_S ? <line key="s" pathLength={1} x1={x} y1={y + fim} x2={x + fim} y2={y + fim} /> : null}
+      {mascara & PAREDE_L ? <line key="l" pathLength={1} x1={x + fim} y1={y} x2={x + fim} y2={y + fim} /> : null}
+      {mascara & PAREDE_O ? <line key="o" pathLength={1} x1={x} y1={y} x2={x} y2={y + fim} /> : null}
     </g>
   )
 }
 
 function chave({ x, y }: Celula): string {
   return `${x},${y}`
+}
+
+function anguloDoRumo(rumo: Rumo | null): number {
+  switch (rumo) {
+    case 'L': return 90
+    case 'S': return 180
+    case 'O': return 270
+    default: return 0
+  }
+}
+
+function nomeRumo(rumo: Rumo): string {
+  return { N: 'norte', S: 'sul', L: 'leste', O: 'oeste' }[rumo]
+}
+
+interface SegmentoDeRe {
+  chave: string
+  origem: Celula
+  destino: Celula
+}
+
+/** Segmentos percorridos no sentido contrário ao primeiro percurso da mesma aresta. */
+function identificarSegmentosDeRe(trechos: PassoTrajeto[][]): SegmentoDeRe[] {
+  return trechos.flatMap((trecho, indiceTrecho) => {
+    const direcaoInicialPorAresta = new Map<string, string>()
+    const segmentos: SegmentoDeRe[] = []
+
+    for (let i = 1; i < trecho.length; i++) {
+      const origem = trecho[i - 1]
+      const destino = trecho[i]
+      if (Math.abs(origem.x - destino.x) + Math.abs(origem.y - destino.y) !== 1) continue
+
+      const chaveOrigem = chave(origem)
+      const chaveDestino = chave(destino)
+      const chaveAresta = [chaveOrigem, chaveDestino].sort().join('|')
+      const direcao = `${chaveOrigem}>${chaveDestino}`
+      const direcaoInicial = direcaoInicialPorAresta.get(chaveAresta)
+
+      if (direcaoInicial && direcaoInicial !== direcao) {
+        segmentos.push({ chave: `${indiceTrecho}-${destino.seq}`, origem, destino })
+      } else if (!direcaoInicial) {
+        direcaoInicialPorAresta.set(chaveAresta, direcao)
+      }
+    }
+
+    return segmentos
+  })
 }
