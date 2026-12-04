@@ -1,0 +1,579 @@
+2026-12-02T16:21:50.680-03:00 RX {"v":1,"boot":384,"seq":7,"t_ms":12667,"tipo":"hc_item","componente":"bateria","aprovado":true,"valor":7952}
+2026-12-02T16:21:50.731-03:00 RX {"v":1,"boot":384,"seq":8,"t_ms":12720,"tipo":"hc_item","componente":"tof_frontal","aprovado":true,"valor":226}
+2026-12-02T16:21:50.735-03:00 RX {"v":1,"boot":384,"seq":9,"t_ms":12726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7953,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:50.743-03:00 API 200 comandos=0
+2026-12-02T16:21:50.780-03:00 RX {"v":1,"boot":384,"seq":10,"t_ms":12773,"tipo":"hc_item","componente":"tof_esquerdo","aprovado":true,"valor":1200}
+2026-12-02T16:21:50.800-03:00 API 200 comandos=0
+2026-12-02T16:21:50.836-03:00 RX {"v":1,"boot":384,"seq":11,"t_ms":12826,"tipo":"hc_item","componente":"tof_direito","aprovado":true,"valor":461}
+2026-12-02T16:21:50.855-03:00 API 200 comandos=0
+2026-12-02T16:21:50.887-03:00 RX {"v":1,"boot":384,"seq":12,"t_ms":12879,"tipo":"hc_item","componente":"motor_esquerdo","aprovado":true,"valor":null}
+2026-12-02T16:21:50.919-03:00 API 200 comandos=0
+2026-12-02T16:21:50.937-03:00 RX {"v":1,"boot":384,"seq":13,"t_ms":12932,"tipo":"hc_item","componente":"motor_direito","aprovado":true,"valor":null}
+2026-12-02T16:21:50.981-03:00 API 200 comandos=0
+2026-12-02T16:21:50.990-03:00 RX {"v":1,"boot":384,"seq":14,"t_ms":12985,"tipo":"hc_item","componente":"encoder_esquerdo","aprovado":true,"valor":523}
+2026-12-02T16:21:51.044-03:00 API 200 comandos=0
+2026-12-02T16:21:51.046-03:00 RX {"v":1,"boot":384,"seq":15,"t_ms":13038,"tipo":"hc_item","componente":"encoder_direito","aprovado":true,"valor":518}
+2026-12-02T16:21:51.091-03:00 RX {"v":1,"boot":384,"seq":16,"t_ms":13091,"tipo":"hc_resultado","aprovado":true,"tipo_dip":"4x4","inicio":"retomada"}
+2026-12-02T16:21:51.108-03:00 API 200 comandos=0
+2026-12-02T16:21:51.166-03:00 API 200 comandos=0
+2026-12-02T16:21:51.227-03:00 API 200 comandos=0
+2026-12-02T16:21:51.290-03:00 API 200 comandos=0
+2026-12-02T16:21:51.747-03:00 RX {"v":1,"boot":384,"seq":17,"t_ms":13726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7957,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:51.798-03:00 API 200 comandos=0
+2026-12-02T16:21:52.744-03:00 RX {"v":1,"boot":384,"seq":18,"t_ms":14726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7957,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:52.799-03:00 API 200 comandos=0
+2026-12-02T16:21:53.742-03:00 RX {"v":1,"boot":384,"seq":19,"t_ms":15726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7961,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:53.798-03:00 API 200 comandos=0
+2026-12-02T16:21:54.734-03:00 RX {"v":1,"boot":384,"seq":20,"t_ms":16726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:54.790-03:00 API 200 comandos=0
+2026-12-02T16:21:55.727-03:00 RX {"v":1,"boot":384,"seq":21,"t_ms":17726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7949,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:55.781-03:00 API 200 comandos=0
+2026-12-02T16:21:56.741-03:00 RX {"v":1,"boot":384,"seq":22,"t_ms":18726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:56.796-03:00 API 200 comandos=0
+2026-12-02T16:21:57.742-03:00 RX {"v":1,"boot":384,"seq":23,"t_ms":19726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:57.795-03:00 API 200 comandos=0
+2026-12-02T16:21:58.734-03:00 RX {"v":1,"boot":384,"seq":24,"t_ms":20726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7948,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:58.786-03:00 API 200 comandos=0
+2026-12-02T16:21:59.742-03:00 RX {"v":1,"boot":384,"seq":25,"t_ms":21726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7959,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:21:59.793-03:00 API 200 comandos=0
+2026-12-02T16:22:00.740-03:00 RX {"v":1,"boot":384,"seq":26,"t_ms":22726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7958,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:00.793-03:00 API 200 comandos=0
+2026-12-02T16:22:01.725-03:00 RX {"v":1,"boot":384,"seq":27,"t_ms":23726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7954,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:01.778-03:00 API 200 comandos=0
+2026-12-02T16:22:02.726-03:00 RX {"v":1,"boot":384,"seq":28,"t_ms":24726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7957,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:02.785-03:00 API 200 comandos=0
+2026-12-02T16:22:03.726-03:00 RX {"v":1,"boot":384,"seq":29,"t_ms":25726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7957,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:03.782-03:00 API 200 comandos=0
+2026-12-02T16:22:04.745-03:00 RX {"v":1,"boot":384,"seq":30,"t_ms":26726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7951,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:04.797-03:00 API 200 comandos=0
+2026-12-02T16:22:05.747-03:00 RX {"v":1,"boot":384,"seq":31,"t_ms":27726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7955,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:05.817-03:00 API 200 comandos=0
+2026-12-02T16:22:06.726-03:00 RX {"v":1,"boot":384,"seq":32,"t_ms":28726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7960,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:06.783-03:00 API 200 comandos=0
+2026-12-02T16:22:07.737-03:00 RX {"v":1,"boot":384,"seq":33,"t_ms":29726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7961,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:07.799-03:00 API 200 comandos=0
+2026-12-02T16:22:08.741-03:00 RX {"v":1,"boot":384,"seq":34,"t_ms":30726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7964,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:08.794-03:00 API 200 comandos=0
+2026-12-02T16:22:09.745-03:00 RX {"v":1,"boot":384,"seq":35,"t_ms":31726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7966,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:09.803-03:00 API 200 comandos=0
+2026-12-02T16:22:10.724-03:00 RX {"v":1,"boot":384,"seq":36,"t_ms":32726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7965,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:10.778-03:00 API 200 comandos=0
+2026-12-02T16:22:11.725-03:00 RX {"v":1,"boot":384,"seq":37,"t_ms":33726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7952,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:11.781-03:00 API 200 comandos=0
+2026-12-02T16:22:12.742-03:00 RX {"v":1,"boot":384,"seq":38,"t_ms":34726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7953,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:12.802-03:00 API 200 comandos=0
+2026-12-02T16:22:13.725-03:00 RX {"v":1,"boot":384,"seq":39,"t_ms":35726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7961,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:13.776-03:00 API 200 comandos=0
+2026-12-02T16:22:14.738-03:00 RX {"v":1,"boot":384,"seq":40,"t_ms":36726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7956,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:14.794-03:00 API 200 comandos=0
+2026-12-02T16:22:15.730-03:00 RX {"v":1,"boot":384,"seq":41,"t_ms":37726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7958,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:15.785-03:00 API 200 comandos=0
+2026-12-02T16:22:16.730-03:00 RX {"v":1,"boot":384,"seq":42,"t_ms":38726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7959,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:16.788-03:00 API 200 comandos=0
+2026-12-02T16:22:17.741-03:00 RX {"v":1,"boot":384,"seq":43,"t_ms":39726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7951,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:17.798-03:00 API 200 comandos=0
+2026-12-02T16:22:18.744-03:00 RX {"v":1,"boot":384,"seq":44,"t_ms":40726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7955,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:18.801-03:00 API 200 comandos=0
+2026-12-02T16:22:19.733-03:00 RX {"v":1,"boot":384,"seq":45,"t_ms":41726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7951,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:19.786-03:00 API 200 comandos=0
+2026-12-02T16:22:20.733-03:00 RX {"v":1,"boot":384,"seq":46,"t_ms":42726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7954,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:20.807-03:00 API 200 comandos=0
+2026-12-02T16:22:21.739-03:00 RX {"v":1,"boot":384,"seq":47,"t_ms":43726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7946,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:21.796-03:00 API 200 comandos=0
+2026-12-02T16:22:22.727-03:00 RX {"v":1,"boot":384,"seq":48,"t_ms":44726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7944,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:22.780-03:00 API 200 comandos=0
+2026-12-02T16:22:23.732-03:00 RX {"v":1,"boot":384,"seq":49,"t_ms":45726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7953,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:23.787-03:00 API 200 comandos=0
+2026-12-02T16:22:24.741-03:00 RX {"v":1,"boot":384,"seq":50,"t_ms":46726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7951,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:24.798-03:00 API 200 comandos=0
+2026-12-02T16:22:25.744-03:00 RX {"v":1,"boot":384,"seq":51,"t_ms":47726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7947,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:25.798-03:00 API 200 comandos=0
+2026-12-02T16:22:26.721-03:00 RX {"v":1,"boot":384,"seq":52,"t_ms":48726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:26.774-03:00 API 200 comandos=0
+2026-12-02T16:22:27.725-03:00 RX {"v":1,"boot":384,"seq":53,"t_ms":49726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7946,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:27.776-03:00 API 200 comandos=0
+2026-12-02T16:22:28.742-03:00 RX {"v":1,"boot":384,"seq":54,"t_ms":50726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7958,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:28.795-03:00 API 200 comandos=0
+2026-12-02T16:22:29.739-03:00 RX {"v":1,"boot":384,"seq":55,"t_ms":51726,"tipo":"tel","estado":"health-check","x":0,"y":0,"rumo":"N","bat_mv":7964,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:29.806-03:00 API 200 comandos=1
+2026-12-02T16:22:29.807-03:00 TX {"v":1,"cmd":"largar"}
+2026-12-02T16:22:30.092-03:00 RX # dec t=52051 proxima=0,1 rumo=N paredes F0 E1 D1 tof=561/42/47 acao=frente lat=0.0 rumo_est=0.0 bat=7965
+2026-12-02T16:22:30.141-03:00 API 422 comandos=0
+2026-12-02T16:22:30.276-03:00 RX {"v":1,"boot":384,"seq":56,"t_ms":52281,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7954,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:30.345-03:00 API 200 comandos=0
+2026-12-02T16:22:30.478-03:00 RX {"v":1,"boot":384,"seq":57,"t_ms":52481,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7951,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:30.571-03:00 API 200 comandos=0
+2026-12-02T16:22:30.695-03:00 RX {"v":1,"boot":384,"seq":58,"t_ms":52681,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7950,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:30.711-03:00 API 200 comandos=0
+2026-12-02T16:22:30.876-03:00 RX {"v":1,"boot":384,"seq":59,"t_ms":52881,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7950,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:30.940-03:00 API 200 comandos=0
+2026-12-02T16:22:31.088-03:00 RX {"v":1,"boot":384,"seq":60,"t_ms":53081,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7946,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:31.188-03:00 API 200 comandos=0
+2026-12-02T16:22:31.288-03:00 RX {"v":1,"boot":384,"seq":61,"t_ms":53281,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7945,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:31.320-03:00 API 200 comandos=0
+2026-12-02T16:22:31.491-03:00 RX {"v":1,"boot":384,"seq":62,"t_ms":53481,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7944,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:31.551-03:00 API 200 comandos=0
+2026-12-02T16:22:31.678-03:00 RX {"v":1,"boot":384,"seq":63,"t_ms":53681,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:31.750-03:00 API 200 comandos=0
+2026-12-02T16:22:31.921-03:00 RX {"v":1,"boot":384,"seq":64,"t_ms":53881,"tipo":"tel","estado":"running","x":0,"y":0,"rumo":"N","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:31.928-03:00 RX # mov t=53905 C pedido=180.0 fim=assentou dur=1890ms esq=983/997 dir=996/997 lat=-2.2 rumo=-0.0 deriva=-1.28 tof=397/48/45
+2026-12-02T16:22:32.015-03:00 API 200 comandos=0
+2026-12-02T16:22:32.020-03:00 API 422 comandos=0
+2026-12-02T16:22:32.106-03:00 RX {"v":1,"boot":384,"seq":65,"t_ms":54081,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:32.188-03:00 RX {"v":1,"boot":384,"seq":66,"t_ms":54182,"tipo":"passo","x":0,"y":1,"paredes":12}
+2026-12-02T16:22:32.216-03:00 API 200 comandos=0
+2026-12-02T16:22:32.238-03:00 RX # dec t=54182 proxima=0,2 rumo=N paredes F0 E1 D1 tof=395/50/43 acao=frente lat=-2.2 rumo_est=-0.0 bat=7937
+2026-12-02T16:22:32.243-03:00 API 200 comandos=0
+2026-12-02T16:22:32.276-03:00 RX {"v":1,"boot":384,"seq":67,"t_ms":54281,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:32.288-03:00 API 422 comandos=0
+2026-12-02T16:22:32.360-03:00 API 200 comandos=0
+2026-12-02T16:22:32.481-03:00 RX {"v":1,"boot":384,"seq":68,"t_ms":54481,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:32.577-03:00 API 200 comandos=0
+2026-12-02T16:22:32.682-03:00 RX {"v":1,"boot":384,"seq":69,"t_ms":54681,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7935,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:32.771-03:00 API 200 comandos=0
+2026-12-02T16:22:32.885-03:00 RX {"v":1,"boot":384,"seq":70,"t_ms":54881,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:32.973-03:00 API 200 comandos=0
+2026-12-02T16:22:33.084-03:00 RX {"v":1,"boot":384,"seq":71,"t_ms":55081,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:33.106-03:00 API 200 comandos=0
+2026-12-02T16:22:33.291-03:00 RX {"v":1,"boot":384,"seq":72,"t_ms":55281,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7926,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:33.399-03:00 API 200 comandos=0
+2026-12-02T16:22:33.484-03:00 RX {"v":1,"boot":384,"seq":73,"t_ms":55481,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:33.501-03:00 API 200 comandos=0
+2026-12-02T16:22:33.688-03:00 RX {"v":1,"boot":384,"seq":74,"t_ms":55681,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:33.754-03:00 API 200 comandos=0
+2026-12-02T16:22:33.891-03:00 RX {"v":1,"boot":384,"seq":75,"t_ms":55881,"tipo":"tel","estado":"running","x":0,"y":1,"rumo":"N","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:33.950-03:00 API 200 comandos=0
+2026-12-02T16:22:33.983-03:00 RX # mov t=55945 C pedido=180.0 fim=assentou dur=1845ms esq=990/1004 dir=1013/1004 lat=-3.2 rumo=0.9 deriva=-2.49 tof=218/47/43
+2026-12-02T16:22:34.032-03:00 API 422 comandos=0
+2026-12-02T16:22:34.077-03:00 RX {"v":1,"boot":384,"seq":76,"t_ms":56081,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7942,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:34.154-03:00 RX {"v":1,"boot":384,"seq":77,"t_ms":56154,"tipo":"passo","x":0,"y":2,"paredes":12}
+2026-12-02T16:22:34.176-03:00 API 200 comandos=0
+2026-12-02T16:22:34.197-03:00 API 200 comandos=0
+2026-12-02T16:22:34.208-03:00 RX # dec t=56154 proxima=0,3 rumo=N paredes F0 E1 D1 tof=217/50/44 acao=frente lat=-3.2 rumo_est=0.9 bat=7942
+2026-12-02T16:22:34.257-03:00 API 422 comandos=0
+2026-12-02T16:22:34.286-03:00 RX {"v":1,"boot":384,"seq":78,"t_ms":56281,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:34.405-03:00 API 200 comandos=0
+2026-12-02T16:22:34.486-03:00 RX {"v":1,"boot":384,"seq":79,"t_ms":56481,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7942,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:34.507-03:00 API 200 comandos=0
+2026-12-02T16:22:34.701-03:00 RX {"v":1,"boot":384,"seq":80,"t_ms":56681,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7968,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:34.794-03:00 API 200 comandos=0
+2026-12-02T16:22:34.882-03:00 RX {"v":1,"boot":384,"seq":81,"t_ms":56881,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7968,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:34.901-03:00 API 200 comandos=0
+2026-12-02T16:22:35.083-03:00 RX {"v":1,"boot":384,"seq":82,"t_ms":57081,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7966,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:35.180-03:00 API 200 comandos=0
+2026-12-02T16:22:35.279-03:00 RX {"v":1,"boot":384,"seq":83,"t_ms":57281,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7966,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:35.311-03:00 API 200 comandos=0
+2026-12-02T16:22:35.497-03:00 RX {"v":1,"boot":384,"seq":84,"t_ms":57481,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7968,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:35.559-03:00 API 200 comandos=0
+2026-12-02T16:22:35.686-03:00 RX {"v":1,"boot":384,"seq":85,"t_ms":57681,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7968,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:35.764-03:00 API 200 comandos=0
+2026-12-02T16:22:35.908-03:00 RX {"v":1,"boot":384,"seq":86,"t_ms":57881,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7970,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:35.986-03:00 API 200 comandos=0
+2026-12-02T16:22:36.083-03:00 RX {"v":1,"boot":384,"seq":87,"t_ms":58081,"tipo":"tel","estado":"running","x":0,"y":2,"rumo":"N","bat_mv":7971,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:36.153-03:00 API 200 comandos=0
+2026-12-02T16:22:36.231-03:00 RX # mov t=58205 C pedido=180.0 fim=assentou dur=2065ms esq=1001/1023 dir=1045/1023 lat=-6.0 rumo=0.5 deriva=-6.50 tof=34/46/406
+2026-12-02T16:22:36.278-03:00 RX {"v":1,"boot":384,"seq":88,"t_ms":58281,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"N","bat_mv":7971,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:36.284-03:00 API 422 comandos=0
+2026-12-02T16:22:36.357-03:00 API 200 comandos=0
+2026-12-02T16:22:36.429-03:00 RX {"v":1,"boot":384,"seq":89,"t_ms":58419,"tipo":"passo","x":0,"y":3,"paredes":9}
+2026-12-02T16:22:36.484-03:00 RX # dec t=58419 proxima=1,3 rumo=L paredes F1 E1 D0 tof=34/47/406 acao=direita lat=-6.0 rumo_est=0.5 bat=7971
+2026-12-02T16:22:36.493-03:00 API 200 comandos=0
+2026-12-02T16:22:36.509-03:00 RX {"v":1,"boot":384,"seq":90,"t_ms":58481,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7973,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:36.543-03:00 API 422 comandos=0
+2026-12-02T16:22:36.622-03:00 API 200 comandos=0
+2026-12-02T16:22:36.696-03:00 RX {"v":1,"boot":384,"seq":91,"t_ms":58681,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7971,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:36.764-03:00 API 200 comandos=0
+2026-12-02T16:22:36.897-03:00 RX {"v":1,"boot":384,"seq":92,"t_ms":58881,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7969,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:36.997-03:00 API 200 comandos=0
+2026-12-02T16:22:37.098-03:00 RX {"v":1,"boot":384,"seq":93,"t_ms":59081,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7965,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:37.122-03:00 API 200 comandos=0
+2026-12-02T16:22:37.282-03:00 RX {"v":1,"boot":384,"seq":94,"t_ms":59281,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7960,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:37.390-03:00 API 200 comandos=0
+2026-12-02T16:22:37.493-03:00 RX {"v":1,"boot":384,"seq":95,"t_ms":59481,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7962,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:37.513-03:00 API 200 comandos=0
+2026-12-02T16:22:37.645-03:00 RX # mov t=59605 R pedido=-98.0 fim=assentou dur=1205ms esq=-541/-543 dir=-537/-543 lat=-6.0 rumo=1.6 deriva=-6.50 tof=123/43/392
+2026-12-02T16:22:37.678-03:00 RX {"v":1,"boot":384,"seq":96,"t_ms":59682,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7966,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:37.694-03:00 API 422 comandos=0
+2026-12-02T16:22:37.788-03:00 API 200 comandos=0
+2026-12-02T16:22:37.882-03:00 RX {"v":1,"boot":384,"seq":97,"t_ms":59882,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:38.012-03:00 API 200 comandos=0
+2026-12-02T16:22:38.085-03:00 RX {"v":1,"boot":384,"seq":98,"t_ms":60082,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:38.105-03:00 API 200 comandos=0
+2026-12-02T16:22:38.287-03:00 RX {"v":1,"boot":384,"seq":99,"t_ms":60282,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:38.380-03:00 API 200 comandos=0
+2026-12-02T16:22:38.487-03:00 RX {"v":1,"boot":384,"seq":100,"t_ms":60482,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:38.505-03:00 API 200 comandos=0
+2026-12-02T16:22:38.726-03:00 RX {"v":1,"boot":384,"seq":101,"t_ms":60682,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:38.790-03:00 API 200 comandos=0
+2026-12-02T16:22:38.877-03:00 RX {"v":1,"boot":384,"seq":102,"t_ms":60882,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:38.939-03:00 API 200 comandos=0
+2026-12-02T16:22:39.100-03:00 RX {"v":1,"boot":384,"seq":103,"t_ms":61082,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:39.195-03:00 API 200 comandos=0
+2026-12-02T16:22:39.277-03:00 RX {"v":1,"boot":384,"seq":104,"t_ms":61282,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:39.301-03:00 API 200 comandos=0
+2026-12-02T16:22:39.381-03:00 RX # mov t=61355 O pedido=-91.6 fim=assentou dur=1750ms esq=1462/1463 dir=662/662 lat=-6.0 rumo=0.5 deriva=-6.50 tof=244/55/494
+2026-12-02T16:22:39.433-03:00 API 422 comandos=0
+2026-12-02T16:22:39.483-03:00 RX {"v":1,"boot":384,"seq":105,"t_ms":61482,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:39.576-03:00 API 200 comandos=0
+2026-12-02T16:22:39.692-03:00 RX {"v":1,"boot":384,"seq":106,"t_ms":61682,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:39.769-03:00 API 200 comandos=0
+2026-12-02T16:22:39.908-03:00 RX {"v":1,"boot":384,"seq":107,"t_ms":61882,"tipo":"tel","estado":"running","x":0,"y":3,"rumo":"L","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:39.928-03:00 API 200 comandos=0
+2026-12-02T16:22:39.985-03:00 RX # mov t=61955 C pedido=21.5 fim=assentou dur=600ms esq=113/119 dir=116/119 lat=-18.5 rumo=0.7 deriva=-6.50 tof=226/58/524
+2026-12-02T16:22:40.035-03:00 API 422 comandos=0
+2026-12-02T16:22:40.113-03:00 RX {"v":1,"boot":384,"seq":108,"t_ms":62082,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7936,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:40.212-03:00 API 200 comandos=0
+2026-12-02T16:22:40.231-03:00 RX {"v":1,"boot":384,"seq":109,"t_ms":62218,"tipo":"passo","x":1,"y":3,"paredes":1}
+2026-12-02T16:22:40.249-03:00 API 200 comandos=0
+2026-12-02T16:22:40.280-03:00 RX # dec t=62218 proxima=2,3 rumo=L paredes F0 E1 D0 tof=224/60/514 acao=frente lat=-18.5 rumo_est=0.7 bat=7936
+2026-12-02T16:22:40.284-03:00 RX {"v":1,"boot":384,"seq":110,"t_ms":62282,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:40.330-03:00 API 422 comandos=0
+2026-12-02T16:22:40.455-03:00 API 200 comandos=0
+2026-12-02T16:22:40.490-03:00 RX {"v":1,"boot":384,"seq":111,"t_ms":62482,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:40.508-03:00 API 200 comandos=0
+2026-12-02T16:22:40.694-03:00 RX {"v":1,"boot":384,"seq":112,"t_ms":62682,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7936,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:40.794-03:00 API 200 comandos=0
+2026-12-02T16:22:40.902-03:00 RX {"v":1,"boot":384,"seq":113,"t_ms":62882,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:41.003-03:00 API 200 comandos=0
+2026-12-02T16:22:41.098-03:00 RX {"v":1,"boot":384,"seq":114,"t_ms":63082,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7936,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:41.126-03:00 API 200 comandos=0
+2026-12-02T16:22:41.277-03:00 RX {"v":1,"boot":384,"seq":115,"t_ms":63282,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:41.358-03:00 API 200 comandos=0
+2026-12-02T16:22:41.490-03:00 RX {"v":1,"boot":384,"seq":116,"t_ms":63482,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:41.555-03:00 API 200 comandos=0
+2026-12-02T16:22:41.678-03:00 RX {"v":1,"boot":384,"seq":117,"t_ms":63682,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:41.745-03:00 API 200 comandos=0
+2026-12-02T16:22:41.880-03:00 RX {"v":1,"boot":384,"seq":118,"t_ms":63882,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:41.976-03:00 API 200 comandos=0
+2026-12-02T16:22:42.093-03:00 RX {"v":1,"boot":384,"seq":119,"t_ms":64082,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:42.185-03:00 API 200 comandos=0
+2026-12-02T16:22:42.297-03:00 RX {"v":1,"boot":384,"seq":120,"t_ms":64282,"tipo":"tel","estado":"running","x":1,"y":3,"rumo":"L","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:42.321-03:00 API 200 comandos=0
+2026-12-02T16:22:42.340-03:00 RX # mov t=64289 C pedido=180.0 fim=assentou dur=2135ms esq=1005/1029 dir=1040/1029 lat=-14.8 rumo=-0.6 deriva=-9.86 tof=32/56/230
+2026-12-02T16:22:42.389-03:00 API 422 comandos=0
+2026-12-02T16:22:42.494-03:00 RX {"v":1,"boot":384,"seq":121,"t_ms":64482,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"L","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:42.518-03:00 RX {"v":1,"boot":384,"seq":122,"t_ms":64504,"tipo":"passo","x":2,"y":3,"paredes":5}
+2026-12-02T16:22:42.565-03:00 RX # dec t=64504 proxima=2,2 rumo=S paredes F1 E1 D0 tof=31/56/230 acao=direita lat=-14.8 rumo_est=-0.6 bat=7940
+2026-12-02T16:22:42.569-03:00 API 200 comandos=0
+2026-12-02T16:22:42.628-03:00 API 200 comandos=0
+2026-12-02T16:22:42.677-03:00 API 422 comandos=0
+2026-12-02T16:22:42.729-03:00 RX {"v":1,"boot":384,"seq":123,"t_ms":64682,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:42.835-03:00 API 200 comandos=0
+2026-12-02T16:22:42.882-03:00 RX {"v":1,"boot":384,"seq":124,"t_ms":64882,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:42.901-03:00 API 200 comandos=0
+2026-12-02T16:22:43.089-03:00 RX {"v":1,"boot":384,"seq":125,"t_ms":65082,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:43.153-03:00 API 200 comandos=0
+2026-12-02T16:22:43.283-03:00 RX {"v":1,"boot":384,"seq":126,"t_ms":65282,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:43.346-03:00 API 200 comandos=0
+2026-12-02T16:22:43.496-03:00 RX {"v":1,"boot":384,"seq":127,"t_ms":65482,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:43.561-03:00 API 200 comandos=0
+2026-12-02T16:22:43.696-03:00 RX # mov t=65655 R pedido=-101.0 fim=assentou dur=1165ms esq=-555/-559 dir=-553/-559 lat=-14.8 rumo=0.6 deriva=-9.86 tof=127/52/244
+2026-12-02T16:22:43.700-03:00 RX {"v":1,"boot":384,"seq":128,"t_ms":65685,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:43.746-03:00 API 422 comandos=0
+2026-12-02T16:22:43.814-03:00 API 200 comandos=0
+2026-12-02T16:22:43.906-03:00 RX {"v":1,"boot":384,"seq":129,"t_ms":65885,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:43.973-03:00 API 200 comandos=0
+2026-12-02T16:22:44.095-03:00 RX {"v":1,"boot":384,"seq":130,"t_ms":66085,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7944,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:44.178-03:00 API 200 comandos=0
+2026-12-02T16:22:44.296-03:00 RX {"v":1,"boot":384,"seq":131,"t_ms":66285,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:44.397-03:00 API 200 comandos=0
+2026-12-02T16:22:44.498-03:00 RX {"v":1,"boot":384,"seq":132,"t_ms":66485,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7945,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:44.519-03:00 API 200 comandos=0
+2026-12-02T16:22:44.701-03:00 RX {"v":1,"boot":384,"seq":133,"t_ms":66685,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7944,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:44.826-03:00 API 200 comandos=0
+2026-12-02T16:22:44.880-03:00 RX {"v":1,"boot":384,"seq":134,"t_ms":66885,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:44.899-03:00 API 200 comandos=0
+2026-12-02T16:22:45.097-03:00 RX {"v":1,"boot":384,"seq":135,"t_ms":67085,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:45.203-03:00 API 200 comandos=0
+2026-12-02T16:22:45.303-03:00 RX {"v":1,"boot":384,"seq":136,"t_ms":67285,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:45.327-03:00 API 200 comandos=0
+2026-12-02T16:22:45.385-03:00 RX # mov t=67340 O pedido=-90.6 fim=assentou dur=1685ms esq=1440/1447 dir=652/655 lat=-14.8 rumo=-0.7 deriva=-9.86 tof=54/63/221
+2026-12-02T16:22:45.435-03:00 API 422 comandos=0
+2026-12-02T16:22:45.500-03:00 RX {"v":1,"boot":384,"seq":137,"t_ms":67485,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:45.599-03:00 API 200 comandos=0
+2026-12-02T16:22:45.710-03:00 RX {"v":1,"boot":384,"seq":138,"t_ms":67685,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:45.734-03:00 API 200 comandos=0
+2026-12-02T16:22:45.885-03:00 RX {"v":1,"boot":384,"seq":139,"t_ms":67885,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:45.981-03:00 API 200 comandos=0
+2026-12-02T16:22:46.092-03:00 RX {"v":1,"boot":384,"seq":140,"t_ms":68085,"tipo":"tel","estado":"running","x":2,"y":3,"rumo":"S","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:46.184-03:00 API 200 comandos=0
+2026-12-02T16:22:46.232-03:00 RX # mov t=68190 C pedido=12.7 fim=assentou dur=850ms esq=92/104 dir=102/104 lat=-24.8 rumo=0.2 deriva=-9.86 tof=41/64/218
+2026-12-02T16:22:46.237-03:00 API 422 comandos=0
+2026-12-02T16:22:46.282-03:00 RX {"v":1,"boot":384,"seq":141,"t_ms":68285,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"S","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:46.385-03:00 API 200 comandos=0
+2026-12-02T16:22:46.480-03:00 RX {"v":1,"boot":384,"seq":142,"t_ms":68469,"tipo":"passo","x":2,"y":2,"paredes":6}
+2026-12-02T16:22:46.493-03:00 RX # dec t=68469 proxima=1,2 rumo=O paredes F1 E1 D0 tof=41/67/218 acao=direita lat=-24.8 rumo_est=0.2 bat=7933
+2026-12-02T16:22:46.496-03:00 RX {"v":1,"boot":384,"seq":143,"t_ms":68492,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"S","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:46.514-03:00 API 200 comandos=0
+2026-12-02T16:22:46.561-03:00 API 422 comandos=0
+2026-12-02T16:22:46.636-03:00 API 200 comandos=0
+2026-12-02T16:22:46.688-03:00 RX {"v":1,"boot":384,"seq":144,"t_ms":68692,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:46.758-03:00 API 200 comandos=0
+2026-12-02T16:22:46.894-03:00 RX {"v":1,"boot":384,"seq":145,"t_ms":68892,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:46.964-03:00 API 200 comandos=0
+2026-12-02T16:22:47.094-03:00 RX {"v":1,"boot":384,"seq":146,"t_ms":69092,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:47.188-03:00 API 200 comandos=0
+2026-12-02T16:22:47.300-03:00 RX {"v":1,"boot":384,"seq":147,"t_ms":69292,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7928,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:47.321-03:00 API 200 comandos=0
+2026-12-02T16:22:47.455-03:00 RX # mov t=69400 R pedido=-91.0 fim=assentou dur=1015ms esq=-496/-504 dir=-499/-504 lat=-24.8 rumo=0.8 deriva=-9.86 tof=126/60/263
+2026-12-02T16:22:47.503-03:00 API 422 comandos=0
+2026-12-02T16:22:47.507-03:00 RX {"v":1,"boot":384,"seq":148,"t_ms":69492,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7929,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:47.607-03:00 API 200 comandos=0
+2026-12-02T16:22:47.705-03:00 RX {"v":1,"boot":384,"seq":149,"t_ms":69692,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7926,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:47.724-03:00 API 200 comandos=0
+2026-12-02T16:22:47.910-03:00 RX {"v":1,"boot":384,"seq":150,"t_ms":69892,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7925,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:48.009-03:00 API 200 comandos=0
+2026-12-02T16:22:48.094-03:00 RX {"v":1,"boot":384,"seq":151,"t_ms":70092,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7925,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:48.115-03:00 API 200 comandos=0
+2026-12-02T16:22:48.321-03:00 RX {"v":1,"boot":384,"seq":152,"t_ms":70292,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7925,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:48.428-03:00 API 200 comandos=0
+2026-12-02T16:22:48.495-03:00 RX {"v":1,"boot":384,"seq":153,"t_ms":70492,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7925,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:48.514-03:00 API 200 comandos=0
+2026-12-02T16:22:48.701-03:00 RX {"v":1,"boot":384,"seq":154,"t_ms":70692,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7924,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:48.763-03:00 API 200 comandos=0
+2026-12-02T16:22:48.896-03:00 RX {"v":1,"boot":384,"seq":155,"t_ms":70892,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7926,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:48.958-03:00 API 200 comandos=0
+2026-12-02T16:22:49.124-03:00 RX {"v":1,"boot":384,"seq":156,"t_ms":71092,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7928,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:49.222-03:00 API 200 comandos=0
+2026-12-02T16:22:49.261-03:00 RX # mov t=71205 O pedido=-90.8 fim=assentou dur=1805ms esq=1444/1449 dir=650/656 lat=-24.8 rumo=-1.1 deriva=-9.86 tof=38/367/224
+2026-12-02T16:22:49.266-03:00 API 422 comandos=0
+2026-12-02T16:22:49.290-03:00 RX {"v":1,"boot":384,"seq":157,"t_ms":71292,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7929,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:49.357-03:00 API 200 comandos=0
+2026-12-02T16:22:49.492-03:00 RX {"v":1,"boot":384,"seq":158,"t_ms":71492,"tipo":"tel","estado":"running","x":2,"y":2,"rumo":"O","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:49.587-03:00 API 200 comandos=0
+2026-12-02T16:22:49.644-03:00 RX # mov t=71605 C pedido=2.7 fim=assentou dur=400ms esq=10/22 dir=22/22 lat=-0.0 rumo=0.2 deriva=-9.86 tof=37/350/219
+2026-12-02T16:22:49.650-03:00 API 422 comandos=0
+2026-12-02T16:22:49.697-03:00 RX {"v":1,"boot":384,"seq":159,"t_ms":71692,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"O","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:49.765-03:00 API 200 comandos=0
+2026-12-02T16:22:49.808-03:00 RX {"v":1,"boot":384,"seq":160,"t_ms":71814,"tipo":"passo","x":1,"y":2,"paredes":8}
+2026-12-02T16:22:49.873-03:00 API 200 comandos=0
+2026-12-02T16:22:49.884-03:00 RX # dec t=71814 proxima=1,1 rumo=S paredes F1 E0 D0 tof=36/359/217 acao=esquerda lat=-0.0 rumo_est=0.2 bat=7933
+2026-12-02T16:22:49.889-03:00 RX {"v":1,"boot":384,"seq":161,"t_ms":71892,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:49.931-03:00 API 422 comandos=0
+2026-12-02T16:22:49.998-03:00 API 200 comandos=0
+2026-12-02T16:22:50.115-03:00 RX {"v":1,"boot":384,"seq":162,"t_ms":72092,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:50.214-03:00 API 200 comandos=0
+2026-12-02T16:22:50.299-03:00 RX {"v":1,"boot":384,"seq":163,"t_ms":72292,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:50.320-03:00 API 200 comandos=0
+2026-12-02T16:22:50.503-03:00 RX {"v":1,"boot":384,"seq":164,"t_ms":72492,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:50.601-03:00 API 200 comandos=0
+2026-12-02T16:22:50.695-03:00 RX {"v":1,"boot":384,"seq":165,"t_ms":72692,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7944,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:50.724-03:00 API 200 comandos=0
+2026-12-02T16:22:50.931-03:00 RX {"v":1,"boot":384,"seq":166,"t_ms":72892,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7944,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:50.996-03:00 API 200 comandos=0
+2026-12-02T16:22:51.038-03:00 RX # mov t=73005 R pedido=-96.0 fim=assentou dur=1205ms esq=-525/-532 dir=-528/-532 lat=-0.0 rumo=0.8 deriva=-9.86 tof=136/437/233
+2026-12-02T16:22:51.087-03:00 API 422 comandos=0
+2026-12-02T16:22:51.090-03:00 RX {"v":1,"boot":384,"seq":167,"t_ms":73092,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7945,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:51.153-03:00 API 200 comandos=0
+2026-12-02T16:22:51.292-03:00 RX {"v":1,"boot":384,"seq":168,"t_ms":73292,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7945,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:51.355-03:00 API 200 comandos=0
+2026-12-02T16:22:51.495-03:00 RX {"v":1,"boot":384,"seq":169,"t_ms":73492,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7946,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:51.559-03:00 API 200 comandos=0
+2026-12-02T16:22:51.701-03:00 RX {"v":1,"boot":384,"seq":170,"t_ms":73692,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7946,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:51.764-03:00 API 200 comandos=0
+2026-12-02T16:22:51.897-03:00 RX {"v":1,"boot":384,"seq":171,"t_ms":73892,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7946,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:51.995-03:00 API 200 comandos=0
+2026-12-02T16:22:52.100-03:00 RX {"v":1,"boot":384,"seq":172,"t_ms":74092,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7945,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:52.121-03:00 API 200 comandos=0
+2026-12-02T16:22:52.290-03:00 RX {"v":1,"boot":384,"seq":173,"t_ms":74292,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7942,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:52.356-03:00 API 200 comandos=0
+2026-12-02T16:22:52.494-03:00 RX {"v":1,"boot":384,"seq":174,"t_ms":74492,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:52.591-03:00 API 200 comandos=0
+2026-12-02T16:22:52.697-03:00 RX {"v":1,"boot":384,"seq":175,"t_ms":74692,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7943,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:52.764-03:00 RX # mov t=74705 O pedido=89.2 fim=assentou dur=1700ms esq=640/644 dir=1417/1424 lat=-0.0 rumo=-1.4 deriva=-9.86 tof=194/390/29
+2026-12-02T16:22:52.786-03:00 API 200 comandos=0
+2026-12-02T16:22:52.791-03:00 API 422 comandos=0
+2026-12-02T16:22:52.905-03:00 RX {"v":1,"boot":384,"seq":176,"t_ms":74892,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:53.006-03:00 API 200 comandos=0
+2026-12-02T16:22:53.109-03:00 RX {"v":1,"boot":384,"seq":177,"t_ms":75092,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7936,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:53.134-03:00 API 200 comandos=0
+2026-12-02T16:22:53.317-03:00 RX {"v":1,"boot":384,"seq":178,"t_ms":75292,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:53.429-03:00 API 200 comandos=0
+2026-12-02T16:22:53.500-03:00 RX # mov t=75455 C pedido=27.5 fim=assentou dur=750ms esq=155/159 dir=165/159 lat=-16.0 rumo=-0.5 deriva=-9.86 tof=229/372/26
+2026-12-02T16:22:53.508-03:00 API 422 comandos=0
+2026-12-02T16:22:53.509-03:00 RX {"v":1,"boot":384,"seq":179,"t_ms":75495,"tipo":"tel","estado":"running","x":1,"y":2,"rumo":"S","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:53.647-03:00 API 200 comandos=0
+2026-12-02T16:22:53.681-03:00 RX {"v":1,"boot":384,"seq":180,"t_ms":75664,"tipo":"passo","x":1,"y":1,"paredes":8}
+2026-12-02T16:22:53.698-03:00 RX # dec t=75664 proxima=2,1 rumo=L paredes F0 E0 D1 tof=210/331/27 acao=esquerda lat=-16.0 rumo_est=-0.5 bat=7933
+2026-12-02T16:22:53.701-03:00 RX {"v":1,"boot":384,"seq":181,"t_ms":75702,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"S","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:53.705-03:00 API 200 comandos=0
+2026-12-02T16:22:53.753-03:00 API 422 comandos=0
+2026-12-02T16:22:53.815-03:00 API 200 comandos=0
+2026-12-02T16:22:53.908-03:00 RX {"v":1,"boot":384,"seq":182,"t_ms":75902,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7929,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:53.968-03:00 API 200 comandos=0
+2026-12-02T16:22:54.099-03:00 RX {"v":1,"boot":384,"seq":183,"t_ms":76102,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:54.191-03:00 API 200 comandos=0
+2026-12-02T16:22:54.300-03:00 RX {"v":1,"boot":384,"seq":184,"t_ms":76302,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:54.318-03:00 API 200 comandos=0
+2026-12-02T16:22:54.399-03:00 RX # mov t=76355 A pedido=18.5 fim=assentou dur=705ms esq=95/102 dir=95/102 lat=-16.0 rumo=-0.7 deriva=-9.86 tof=177/242/21
+2026-12-02T16:22:54.447-03:00 API 422 comandos=0
+2026-12-02T16:22:54.515-03:00 RX {"v":1,"boot":384,"seq":185,"t_ms":76502,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:54.598-03:00 API 200 comandos=0
+2026-12-02T16:22:54.717-03:00 RX {"v":1,"boot":384,"seq":186,"t_ms":76702,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:54.779-03:00 API 200 comandos=0
+2026-12-02T16:22:54.927-03:00 RX {"v":1,"boot":384,"seq":187,"t_ms":76902,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:55.021-03:00 API 200 comandos=0
+2026-12-02T16:22:55.116-03:00 RX {"v":1,"boot":384,"seq":188,"t_ms":77102,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:55.135-03:00 API 200 comandos=0
+2026-12-02T16:22:55.320-03:00 RX {"v":1,"boot":384,"seq":189,"t_ms":77302,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:55.421-03:00 API 200 comandos=0
+2026-12-02T16:22:55.504-03:00 RX {"v":1,"boot":384,"seq":190,"t_ms":77502,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:55.541-03:00 API 200 comandos=0
+2026-12-02T16:22:55.552-03:00 RX # mov t=77540 G pedido=90.7 fim=assentou dur=1185ms esq=-391/-396 dir=391/396 lat=-16.0 rumo=0.0 deriva=-9.86 tof=397/424/277
+2026-12-02T16:22:55.598-03:00 API 422 comandos=0
+2026-12-02T16:22:55.711-03:00 RX {"v":1,"boot":384,"seq":191,"t_ms":77702,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7935,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:55.801-03:00 API 200 comandos=0
+2026-12-02T16:22:55.913-03:00 RX {"v":1,"boot":384,"seq":192,"t_ms":77902,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7936,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:55.936-03:00 API 200 comandos=0
+2026-12-02T16:22:56.110-03:00 RX {"v":1,"boot":384,"seq":193,"t_ms":78102,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:56.206-03:00 API 200 comandos=0
+2026-12-02T16:22:56.316-03:00 RX {"v":1,"boot":384,"seq":194,"t_ms":78302,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:56.338-03:00 API 200 comandos=0
+2026-12-02T16:22:56.516-03:00 RX {"v":1,"boot":384,"seq":195,"t_ms":78502,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:56.594-03:00 API 200 comandos=0
+2026-12-02T16:22:56.699-03:00 RX {"v":1,"boot":384,"seq":196,"t_ms":78702,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:56.764-03:00 API 200 comandos=0
+2026-12-02T16:22:56.905-03:00 RX {"v":1,"boot":384,"seq":197,"t_ms":78902,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:57.005-03:00 API 200 comandos=0
+2026-12-02T16:22:57.113-03:00 RX {"v":1,"boot":384,"seq":198,"t_ms":79102,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:57.133-03:00 API 200 comandos=0
+2026-12-02T16:22:57.313-03:00 RX {"v":1,"boot":384,"seq":199,"t_ms":79302,"tipo":"tel","estado":"running","x":1,"y":1,"rumo":"L","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:57.358-03:00 RX # mov t=79340 C pedido=163.5 fim=assentou dur=1800ms esq=874/904 dir=920/904 lat=-12.8 rumo=-1.2 deriva=-14.36 tof=248/61/34
+2026-12-02T16:22:57.406-03:00 API 200 comandos=0
+2026-12-02T16:22:57.411-03:00 API 422 comandos=0
+2026-12-02T16:22:57.516-03:00 RX {"v":1,"boot":384,"seq":200,"t_ms":79502,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:57.580-03:00 API 200 comandos=0
+2026-12-02T16:22:57.603-03:00 RX {"v":1,"boot":384,"seq":201,"t_ms":79602,"tipo":"passo","x":2,"y":1,"paredes":3}
+2026-12-02T16:22:57.650-03:00 RX # dec t=79602 proxima=3,1 rumo=L paredes F0 E1 D1 tof=250/64/34 acao=frente lat=-12.8 rumo_est=-1.2 bat=7940
+2026-12-02T16:22:57.668-03:00 API 200 comandos=0
+2026-12-02T16:22:57.697-03:00 RX {"v":1,"boot":384,"seq":202,"t_ms":79702,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:57.714-03:00 API 422 comandos=0
+2026-12-02T16:22:57.778-03:00 API 200 comandos=0
+2026-12-02T16:22:57.908-03:00 RX {"v":1,"boot":384,"seq":203,"t_ms":79902,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:57.989-03:00 API 200 comandos=0
+2026-12-02T16:22:58.111-03:00 RX {"v":1,"boot":384,"seq":204,"t_ms":80102,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7939,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:58.239-03:00 API 200 comandos=0
+2026-12-02T16:22:58.320-03:00 RX {"v":1,"boot":384,"seq":205,"t_ms":80302,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:58.338-03:00 API 200 comandos=0
+2026-12-02T16:22:58.515-03:00 RX {"v":1,"boot":384,"seq":206,"t_ms":80502,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:58.608-03:00 API 200 comandos=0
+2026-12-02T16:22:58.717-03:00 RX {"v":1,"boot":384,"seq":207,"t_ms":80702,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:58.739-03:00 API 200 comandos=0
+2026-12-02T16:22:58.920-03:00 RX {"v":1,"boot":384,"seq":208,"t_ms":80902,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:58.984-03:00 API 200 comandos=0
+2026-12-02T16:22:59.100-03:00 RX {"v":1,"boot":384,"seq":209,"t_ms":81102,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:59.192-03:00 API 200 comandos=0
+2026-12-02T16:22:59.317-03:00 RX {"v":1,"boot":384,"seq":210,"t_ms":81302,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:59.413-03:00 API 200 comandos=0
+2026-12-02T16:22:59.520-03:00 RX {"v":1,"boot":384,"seq":211,"t_ms":81502,"tipo":"tel","estado":"running","x":2,"y":1,"rumo":"L","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:59.545-03:00 API 200 comandos=0
+2026-12-02T16:22:59.646-03:00 RX # mov t=81586 C pedido=180.0 fim=perto dur=2025ms esq=995/1031 dir=1047/1031 lat=-3.1 rumo=0.3 deriva=-15.84 tof=48/339/213
+2026-12-02T16:22:59.695-03:00 API 422 comandos=0
+2026-12-02T16:22:59.702-03:00 RX {"v":1,"boot":384,"seq":212,"t_ms":81702,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"L","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:22:59.787-03:00 RX {"v":1,"boot":384,"seq":213,"t_ms":81769,"tipo":"passo","x":3,"y":1,"paredes":4}
+2026-12-02T16:22:59.795-03:00 API 200 comandos=0
+2026-12-02T16:22:59.815-03:00 API 200 comandos=0
+2026-12-02T16:22:59.817-03:00 RX # dec t=81769 proxima=3,2 rumo=N paredes F1 E0 D0 tof=50/342/212 acao=esquerda lat=-3.1 rumo_est=0.3 bat=7934
+2026-12-02T16:22:59.865-03:00 API 422 comandos=0
+2026-12-02T16:22:59.920-03:00 RX {"v":1,"boot":384,"seq":214,"t_ms":81902,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7935,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:00.025-03:00 API 200 comandos=0
+2026-12-02T16:23:00.097-03:00 RX {"v":1,"boot":384,"seq":215,"t_ms":82102,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7935,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:00.122-03:00 API 200 comandos=0
+2026-12-02T16:23:00.304-03:00 RX {"v":1,"boot":384,"seq":216,"t_ms":82302,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7935,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:00.365-03:00 API 200 comandos=0
+2026-12-02T16:23:00.520-03:00 RX {"v":1,"boot":384,"seq":217,"t_ms":82502,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:00.592-03:00 API 200 comandos=0
+2026-12-02T16:23:00.713-03:00 RX # mov t=82690 R pedido=-82.0 fim=assentou dur=935ms esq=-449/-454 dir=-449/-454 lat=-3.1 rumo=1.6 deriva=-15.84 tof=131/443/62
+2026-12-02T16:23:00.759-03:00 API 422 comandos=0
+2026-12-02T16:23:00.763-03:00 RX {"v":1,"boot":384,"seq":218,"t_ms":82705,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:00.823-03:00 API 200 comandos=0
+2026-12-02T16:23:00.921-03:00 RX {"v":1,"boot":384,"seq":219,"t_ms":82905,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:00.981-03:00 API 200 comandos=0
+2026-12-02T16:23:01.103-03:00 RX {"v":1,"boot":384,"seq":220,"t_ms":83105,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:01.198-03:00 API 200 comandos=0
+2026-12-02T16:23:01.303-03:00 RX {"v":1,"boot":384,"seq":221,"t_ms":83305,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7935,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:01.324-03:00 API 200 comandos=0
+2026-12-02T16:23:01.506-03:00 RX {"v":1,"boot":384,"seq":222,"t_ms":83505,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:01.600-03:00 API 200 comandos=0
+2026-12-02T16:23:01.709-03:00 RX {"v":1,"boot":384,"seq":223,"t_ms":83705,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:01.729-03:00 API 200 comandos=0
+2026-12-02T16:23:01.906-03:00 RX {"v":1,"boot":384,"seq":224,"t_ms":83905,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:02.006-03:00 API 200 comandos=0
+2026-12-02T16:23:02.108-03:00 RX {"v":1,"boot":384,"seq":225,"t_ms":84105,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:02.143-03:00 API 200 comandos=0
+2026-12-02T16:23:02.309-03:00 RX {"v":1,"boot":384,"seq":226,"t_ms":84305,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:02.379-03:00 API 200 comandos=0
+2026-12-02T16:23:02.521-03:00 RX {"v":1,"boot":384,"seq":227,"t_ms":84505,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:02.599-03:00 RX # mov t=84505 O pedido=88.4 fim=perto dur=1815ms esq=622/639 dir=1410/1412 lat=-3.1 rumo=0.3 deriva=-15.84 tof=112/92/20
+2026-12-02T16:23:02.619-03:00 API 200 comandos=0
+2026-12-02T16:23:02.622-03:00 API 422 comandos=0
+2026-12-02T16:23:02.702-03:00 RX {"v":1,"boot":384,"seq":228,"t_ms":84705,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:02.840-03:00 API 200 comandos=0
+2026-12-02T16:23:02.907-03:00 RX {"v":1,"boot":384,"seq":229,"t_ms":84905,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7928,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:02.930-03:00 API 200 comandos=0
+2026-12-02T16:23:03.121-03:00 RX {"v":1,"boot":384,"seq":230,"t_ms":85105,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7929,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:03.217-03:00 API 200 comandos=0
+2026-12-02T16:23:03.301-03:00 RX {"v":1,"boot":384,"seq":231,"t_ms":85305,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7929,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:03.324-03:00 API 200 comandos=0
+2026-12-02T16:23:03.502-03:00 RX {"v":1,"boot":384,"seq":232,"t_ms":85505,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:03.598-03:00 API 200 comandos=0
+2026-12-02T16:23:03.712-03:00 RX {"v":1,"boot":384,"seq":233,"t_ms":85705,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:03.734-03:00 API 200 comandos=0
+2026-12-02T16:23:03.898-03:00 RX # mov t=85900 C pedido=30.6 fim=perto dur=1395ms esq=150/180 dir=182/180 lat=-28.1 rumo=3.5 deriva=-15.84 tof=210/85/19
+2026-12-02T16:23:03.904-03:00 RX {"v":1,"boot":384,"seq":234,"t_ms":85908,"tipo":"tel","estado":"running","x":3,"y":1,"rumo":"N","bat_mv":7929,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:03.946-03:00 API 422 comandos=0
+2026-12-02T16:23:04.004-03:00 API 200 comandos=0
+2026-12-02T16:23:04.107-03:00 RX {"v":1,"boot":384,"seq":235,"t_ms":86109,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:04.178-03:00 RX {"v":1,"boot":384,"seq":236,"t_ms":86181,"tipo":"passo","x":3,"y":2,"paredes":12}
+2026-12-02T16:23:04.205-03:00 API 200 comandos=0
+2026-12-02T16:23:04.228-03:00 RX # dec t=86181 proxima=3,3 rumo=N paredes F0 E1 D1 tof=213/86/19 acao=frente lat=-28.1 rumo_est=3.5 bat=7930
+2026-12-02T16:23:04.230-03:00 API 200 comandos=0
+2026-12-02T16:23:04.280-03:00 API 422 comandos=0
+2026-12-02T16:23:04.303-03:00 RX {"v":1,"boot":384,"seq":237,"t_ms":86309,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:04.446-03:00 API 200 comandos=0
+2026-12-02T16:23:04.517-03:00 RX {"v":1,"boot":384,"seq":238,"t_ms":86509,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7928,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:04.544-03:00 API 200 comandos=0
+2026-12-02T16:23:04.717-03:00 RX {"v":1,"boot":384,"seq":239,"t_ms":86709,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7929,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:04.815-03:00 API 200 comandos=0
+2026-12-02T16:23:04.928-03:00 RX {"v":1,"boot":384,"seq":240,"t_ms":86909,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7930,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:04.964-03:00 API 200 comandos=0
+2026-12-02T16:23:05.105-03:00 RX {"v":1,"boot":384,"seq":241,"t_ms":87109,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7931,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:05.178-03:00 API 200 comandos=0
+2026-12-02T16:23:05.310-03:00 RX {"v":1,"boot":384,"seq":242,"t_ms":87309,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:05.405-03:00 API 200 comandos=0
+2026-12-02T16:23:05.519-03:00 RX {"v":1,"boot":384,"seq":243,"t_ms":87509,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:05.556-03:00 API 200 comandos=0
+2026-12-02T16:23:05.705-03:00 RX {"v":1,"boot":384,"seq":244,"t_ms":87709,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7932,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:05.794-03:00 API 200 comandos=0
+2026-12-02T16:23:05.917-03:00 RX {"v":1,"boot":384,"seq":245,"t_ms":87909,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7933,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:06.001-03:00 API 200 comandos=0
+2026-12-02T16:23:06.121-03:00 RX {"v":1,"boot":384,"seq":246,"t_ms":88109,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7935,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:06.203-03:00 API 200 comandos=0
+2026-12-02T16:23:06.306-03:00 RX {"v":1,"boot":384,"seq":247,"t_ms":88309,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7934,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:06.324-03:00 API 200 comandos=0
+2026-12-02T16:23:06.508-03:00 RX # mov t=88486 C pedido=180.0 fim=perto dur=2365ms esq=962/1011 dir=1039/1011 lat=-30.8 rumo=1.1 deriva=-22.73 tof=92/77/21
+2026-12-02T16:23:06.513-03:00 RX {"v":1,"boot":384,"seq":248,"t_ms":88512,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:06.554-03:00 API 422 comandos=0
+2026-12-02T16:23:06.624-03:00 API 200 comandos=0
+2026-12-02T16:23:06.713-03:00 RX {"v":1,"boot":384,"seq":249,"t_ms":88712,"tipo":"tel","estado":"running","x":3,"y":3,"rumo":"N","bat_mv":7937,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:06.780-03:00 API 200 comandos=0
+2026-12-02T16:23:06.928-03:00 RX {"v":1,"boot":384,"seq":250,"t_ms":88912,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7936,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:07.038-03:00 API 200 comandos=0
+2026-12-02T16:23:07.121-03:00 RX {"v":1,"boot":384,"seq":251,"t_ms":89112,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:07.141-03:00 API 200 comandos=0
+2026-12-02T16:23:07.350-03:00 RX {"v":1,"boot":384,"seq":252,"t_ms":89312,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7938,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:07.450-03:00 API 200 comandos=0
+2026-12-02T16:23:07.525-03:00 RX {"v":1,"boot":384,"seq":253,"t_ms":89512,"tipo":"tel","estado":"running","x":3,"y":2,"rumo":"N","bat_mv":7941,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:07.546-03:00 API 200 comandos=0
+2026-12-02T16:23:07.580-03:00 RX # mov t=89550 C pedido=54.0 fim=assentou dur=895ms esq=336/337 dir=332/337 lat=-28.4 rumo=-0.2 deriva=-22.73 tof=42/75/21
+2026-12-02T16:23:07.628-03:00 API 422 comandos=0
+2026-12-02T16:23:07.714-03:00 RX {"v":1,"boot":384,"seq":254,"t_ms":89712,"tipo":"tel","estado":"running","x":3,"y":3,"rumo":"N","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:07.766-03:00 RX {"v":1,"boot":384,"seq":255,"t_ms":89760,"tipo":"passo","x":3,"y":3,"paredes":13}
+2026-12-02T16:23:07.780-03:00 API 200 comandos=0
+2026-12-02T16:23:07.805-03:00 RX # dec t=89759 proxima=3,3 rumo=N paredes F1 E1 D1 tof=41/80/20 acao=sucesso lat=-28.4 rumo_est=-0.2 bat=7940
+2026-12-02T16:23:07.807-03:00 RX {"v":1,"boot":384,"seq":256,"t_ms":89816,"tipo":"sucesso","x":3,"y":3}
+2026-12-02T16:23:07.838-03:00 API 200 comandos=0
+2026-12-02T16:23:07.886-03:00 API 422 comandos=0
+2026-12-02T16:23:07.945-03:00 API 200 comandos=0
+2026-12-02T16:23:08.719-03:00 RX {"v":1,"boot":384,"seq":257,"t_ms":90712,"tipo":"tel","estado":"success","x":3,"y":3,"rumo":"N","bat_mv":7940,"vel_mm_s":0,"eixo_longo":null}
+2026-12-02T16:23:08.774-03:00 API 200 comandos=0
