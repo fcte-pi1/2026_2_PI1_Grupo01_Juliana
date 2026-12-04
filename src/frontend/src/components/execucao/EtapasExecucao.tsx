@@ -48,6 +48,7 @@ export function EtapasExecucao({ status, healthCheckAprovados, healthCheckReprov
           </span>
           <div>
             <strong>{etapa.titulo}</strong>
+            {/* só a falha aparece; nas demais, o detalhe fica para o leitor de tela */}
             <p>{etapa.detalhe}</p>
           </div>
         </li>

@@ -19,7 +19,6 @@ export function CartaoCampanha({ campanha, labirinto, configuracao = null }: Car
       <div className="cartao__cabecalho">
         <h2 className="cartao__titulo">Campanha de corridas</h2>
         <div className="cartao__acoes">
-          <a className="botao" href={enderecoExportacao('csv', labirinto, configuracao)} download="execucoes.csv">Baixar CSV</a>
           <a className="botao" href={enderecoExportacao('json', labirinto, configuracao)} download="execucoes.json">Baixar JSON</a>
         </div>
       </div>

@@ -41,6 +41,25 @@ def finalizar_tentativa(
         execucao.tempo_total_s = tempo_decorrido_s(execucao.iniciada_em, execucao.encerrada_em)
 
 
+def bateria_que_so_desce(tentativa: Tentativa, bat_mv: int) -> int:
+    """A tensão desta `tel`, limitada à menor já vista na execução.
+
+    A tensão cai com os motores ligados e volta quando o robô para: sem o limite, a
+    tela oscila e o consumo fica negativo. Uma leitura maior ou igual à anterior é
+    ignorada, e o 0 do firmware sem amostra do ADC também. O piso passa de uma
+    tentativa para a seguinte e só uma execução nova começa sem ele.
+    """
+    anteriores = [
+        t.bateria_final
+        for t in sorted(tentativa.execucao.tentativas, key=lambda t: t.attempt_index)
+        if t.attempt_index <= tentativa.attempt_index and t.bateria_final is not None
+    ]
+    if not anteriores:
+        return bat_mv
+    piso = int(anteriores[-1])
+    return min(bat_mv, piso) if bat_mv > 0 else piso
+
+
 def _atualizar_bateria(
     tentativa: Tentativa,
     sessao: Session,

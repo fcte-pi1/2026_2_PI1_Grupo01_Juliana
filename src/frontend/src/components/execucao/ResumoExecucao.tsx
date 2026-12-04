@@ -12,14 +12,13 @@ interface ResumoExecucaoProps {
   tempoHealthCheck?: string
 }
 
-/** Faixa de chips no topo da execução: número, labirinto, tentativa n/3, horários. */
+/** Faixa no topo da execução: número, labirinto, tentativa n/3 e percurso. A data fica no detalhe e na dica do número. */
 export function ResumoExecucao({ numero, labirinto, attemptIndex, criadaEm, largada, objetivo, tempoHealthCheck }: ResumoExecucaoProps) {
   return (
     <section className="cartao resumo-execucao">
-      <strong className="resumo-execucao__numero mono">{numero}</strong>
+      <strong className="resumo-execucao__numero mono" title={`Criada ${formatarDataHora(criadaEm)}`}>{numero}</strong>
       <span className="chip">Labirinto {labirinto}</span>
       <ContadorTentativas atual={attemptIndex} />
-      <span className="chip">Criada {formatarDataHora(criadaEm)}</span>
       <span className="chip">
         {largada} → {objetivo}
       </span>

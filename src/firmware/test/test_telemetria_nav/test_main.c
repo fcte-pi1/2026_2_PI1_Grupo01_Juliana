@@ -29,6 +29,22 @@ static void test_rumo_nas_4_direcoes(void)
     TEST_ASSERT_EQUAL_INT(CONTRATO_RUMO_O, telemetria_rumo_do_nav(NAV_OESTE));
 }
 
+static void test_velocidade_e_a_do_centro_do_robo(void)
+{
+    TEST_ASSERT_EQUAL_UINT16(200, telemetria_vel_das_rodas(200.0f, 200.0f));
+    TEST_ASSERT_EQUAL_UINT16(190, telemetria_vel_das_rodas(180.4f, 200.0f));
+    /* de ré o contrato leva o módulo; girando no lugar, o centro não anda */
+    TEST_ASSERT_EQUAL_UINT16(150, telemetria_vel_das_rodas(-150.0f, -150.0f));
+    TEST_ASSERT_EQUAL_UINT16(0, telemetria_vel_das_rodas(-140.0f, 140.0f));
+    TEST_ASSERT_EQUAL_UINT16(0, telemetria_vel_das_rodas(0.0f, 0.0f));
+}
+
+static void test_velocidade_nao_passa_do_limite_do_contrato(void)
+{
+    /* acima de 2000 o backend descarta a tel inteira */
+    TEST_ASSERT_EQUAL_UINT16(2000, telemetria_vel_das_rodas(5000.0f, 5000.0f));
+}
+
 static void test_parede_a_frente_e_a_esquerda_em_cada_rumo(void)
 {
     nav_leitura_t l = leitura(true, true, false);
@@ -135,6 +151,8 @@ int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_rumo_nas_4_direcoes);
+    RUN_TEST(test_velocidade_e_a_do_centro_do_robo);
+    RUN_TEST(test_velocidade_nao_passa_do_limite_do_contrato);
     RUN_TEST(test_parede_a_frente_e_a_esquerda_em_cada_rumo);
     RUN_TEST(test_parede_a_direita_em_cada_rumo);
     RUN_TEST(test_sem_parede_e_corredor);

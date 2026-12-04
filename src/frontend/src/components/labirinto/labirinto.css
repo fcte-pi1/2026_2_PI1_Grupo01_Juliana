@@ -1,19 +1,25 @@
 .labirinto {
+  --cor-trajeto-tentativa: #3b82f6;
+  --cor-trajeto-retomada: #7c3aed;
+  --cor-trajeto-re: #0e7490;
   margin: 0;
   display: flex;
   flex-direction: column;
   gap: var(--esp-3);
 }
 
+/* O mapa ocupa a largura do cartão e cresce com a altura da tela, sem passar dela */
 .labirinto__svg {
   display: block;
   width: 100%;
-  max-height: 680px;
+  height: auto;
+  max-height: clamp(300px, 78vh, 860px);
   margin: 0 auto;
+  filter: drop-shadow(0 8px 24px rgb(13 22 40 / 0.18));
 }
 
 .labirinto--compacto .labirinto__svg {
-  max-height: 420px;
+  max-height: clamp(240px, 60vh, 560px);
 }
 
 .labirinto__fundo {
@@ -101,29 +107,117 @@
   stroke: var(--cor-labirinto-parede);
   stroke-width: 5;
   stroke-linecap: round;
+  stroke-dasharray: 1;
+  /* Parede recém-identificada pelo sensor: é desenhada, acende em ciano e assenta na cor normal */
+  animation: labirinto-parede 0.9s ease-out both;
 }
 
-/* Trajeto: uma linha por trecho, tentativa 1 em azul e retomadas em roxo */
+@keyframes labirinto-parede {
+  0% {
+    stroke-dashoffset: 1;
+    stroke: #67e8f9;
+    stroke-width: 9;
+    filter: drop-shadow(0 0 6px #22d3ee);
+  }
+  45% {
+    stroke-dashoffset: 0;
+    stroke: #a5f3fc;
+    stroke-width: 7;
+    filter: drop-shadow(0 0 4px #22d3ee);
+  }
+  /* sem stroke/stroke-width aqui: termina na cor e espessura da regra de cada modo */
+  100% {
+    stroke-dashoffset: 0;
+    filter: none;
+  }
+}
+
+/* Paredes no mapa ao vivo (compacto): um pouco mais grossas para continuarem visíveis */
+.labirinto--compacto .labirinto__parede line {
+  stroke-width: 6;
+}
+
+/* O contorno escuro e o halo claro mantêm a linha legível sobre paredes e células. */
+.labirinto__trajeto-contorno,
+.labirinto__trajeto-halo,
 .labirinto__trajeto {
   fill: none;
-  stroke: #3b82f6;
-  stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.labirinto__trajeto-contorno {
+  stroke: #0d1628;
+  stroke-width: 24;
+}
+
+.labirinto__trajeto-halo {
+  stroke: #f8fafc;
+  stroke-width: 18;
+}
+
+.labirinto__trajeto {
+  stroke: var(--cor-trajeto-tentativa);
+  stroke-width: 12;
+}
+
+.labirinto__trecho--retomada .labirinto__trajeto {
+  stroke: var(--cor-trajeto-retomada);
+}
+
 .labirinto--compacto .labirinto__trajeto {
-  stroke-width: 14;
+  stroke-width: 16;
 }
 
 .labirinto__trajeto--retomada {
-  stroke: #a78bfa;
+  stroke: var(--cor-trajeto-retomada);
 }
 
 /* O trecho do último passo cresce da célula anterior até a nova */
 .labirinto__trajeto--novo {
   stroke-dasharray: 100;
-  animation: labirinto-passo 0.3s ease-out;
+  animation: labirinto-passo var(--duracao-passo, 0.3s) linear;
+}
+
+.labirinto__trajeto-re {
+  fill: none;
+  stroke: var(--cor-trajeto-re);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 8 7;
+  pointer-events: none;
+}
+
+.labirinto--compacto .labirinto__trajeto-re {
+  stroke-width: 11;
+}
+
+/* Ao vivo, a linha inteira cresce uma célula, no mesmo ritmo do marcador */
+.labirinto__trecho--crescendo polyline {
+  animation: labirinto-crescer var(--duracao-passo, 0.3s) linear;
+}
+
+/* A marca de ré só aparece quando o marcador termina o trecho */
+.labirinto--compacto .labirinto__trajeto-re {
+  animation: labirinto-re var(--duracao-passo, 0.3s) step-end;
+}
+
+@keyframes labirinto-crescer {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes labirinto-re {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes labirinto-passo {
@@ -136,7 +230,14 @@
 }
 
 .labirinto__no {
-  fill: #e2e8f0;
+  fill: var(--cor-trajeto-tentativa);
+  stroke: #f8fafc;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 1px #0d1628);
+}
+
+.labirinto__no--retomada {
+  fill: var(--cor-trajeto-retomada);
 }
 
 .labirinto__robo {
@@ -144,8 +245,15 @@
   stroke: #dcfce7;
   stroke-width: 4;
   transition:
-    transform 0.3s ease-out,
+    transform var(--duracao-passo, 0.3s) linear,
     fill 0.3s;
+}
+
+.labirinto__robo-seta {
+  fill: #0d1628;
+  stroke: #f8fafc;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
 }
 
 .labirinto__robo--falha {
@@ -154,40 +262,72 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .labirinto__trajeto--novo {
+  .labirinto__trajeto--novo,
+  .labirinto__trecho--crescendo polyline,
+  .labirinto--compacto .labirinto__trajeto-re {
     animation: none;
   }
 
   .labirinto__robo {
     transition: none;
   }
+
+  .labirinto__parede line {
+    animation: none;
+    stroke-dasharray: none;
+  }
 }
 
+/* Duas linhas alinhadas: os caminhos em cima, os pontos do mapa embaixo */
 .labirinto__legenda {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
   justify-content: center;
-  gap: var(--esp-3);
-  font-size: var(--texto-xs);
+  gap: var(--esp-2) var(--esp-6);
+  margin-top: var(--esp-3);
+  font-size: var(--texto-sm);
   color: var(--cor-texto-secundario);
+}
+
+.legenda {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
 }
 
 .legenda::before {
   content: '';
-  display: inline-block;
+  flex: none;
   width: 10px;
   height: 10px;
-  margin-right: 6px;
-  border-radius: 2px;
-  vertical-align: -1px;
+  border-radius: 50%;
 }
 
 .legenda--trajeto::before {
-  background: #3b82f6;
+  background: var(--cor-trajeto-tentativa);
 }
 
 .legenda--retomada::before {
-  background: #a78bfa;
+  background: var(--cor-trajeto-retomada);
+}
+
+.legenda--re::before {
+  background: var(--cor-trajeto-re);
+}
+
+.legenda--largada {
+  grid-column: 1;
+}
+
+@media (max-width: 420px) {
+  .labirinto__legenda {
+    gap: var(--esp-2) var(--esp-3);
+    font-size: 0.75rem;
+  }
+
+  .legenda {
+    gap: 6px;
+  }
 }
 
 .legenda--largada::before {
